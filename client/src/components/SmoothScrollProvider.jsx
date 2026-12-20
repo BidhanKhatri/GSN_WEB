@@ -7,8 +7,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 /**
+ * Detect Safari (macOS & iOS) where native hardware-accelerated CoreAnimation momentum
+ * scrolling already runs at 60/120Hz and JS wheel interception causes trackpad stutter.
+ */
+function isSafariBrowser() {
+  if (typeof navigator === 'undefined') return false;
+  return /^((?!chrome|android|crios|fxios|edgios).)*safari/i.test(navigator.userAgent);
+}
+
+/**
  * Synchronizes Lenis smooth scrolling with GSAP's ticker and ScrollTrigger.
- * Runs inside <ReactLenis> so useLenis() has access to the active instance.
  */
 function LenisGsapBridge() {
   const { pathname } = useLocation();
@@ -21,12 +29,11 @@ function LenisGsapBridge() {
     if (!lenis) return;
 
     const updateLenis = (time) => {
-      // GSAP ticker provides seconds; Lenis expects milliseconds
       lenis.raf(time * 1000);
     };
 
     gsap.ticker.add(updateLenis);
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(500, 33);
     ScrollTrigger.refresh();
 
     return () => {
@@ -34,7 +41,6 @@ function LenisGsapBridge() {
     };
   }, [lenis]);
 
-  // Reset scroll to top on client-side route navigation
   useEffect(() => {
     if (lenis) {
       lenis.scrollTo(0, { immediate: true });
@@ -47,33 +53,56 @@ function LenisGsapBridge() {
   return null;
 }
 
+/**
+ * Lightweight native-scroll bridge for Safari & reduced-motion users:
+ * preserves instant native 120Hz trackpad momentum scrolling while keeping ScrollTrigger synced.
+ */
+function NativeScrollBridge() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    ScrollTrigger.refresh();
+  }, [pathname]);
+
+  return null;
+}
+
 export default function SmoothScrollProvider({ children }) {
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
+  const [useNativeScroll, setUseNativeScroll] = useState(() => {
     if (typeof window === 'undefined') return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return (
+      isSafariBrowser() ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
   });
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === 'undefined') return undefined;
 
+    const safari = isSafariBrowser();
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = (event) => setPrefersReducedMotion(event.matches);
+    const handleChange = (event) => setUseNativeScroll(safari || event.matches);
 
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
 
-  // Respect accessibility preference by bypassing smooth-scroll interception
-  if (prefersReducedMotion) {
-    return <>{children}</>;
+  if (useNativeScroll) {
+    return (
+      <>
+        <NativeScrollBridge />
+        {children}
+      </>
+    );
   }
 
   return (
     <ReactLenis
       root
       options={{
-        autoRaf: false, // Driven exclusively by GSAP ticker
-        lerp: 0.09,
+        autoRaf: false,
+        lerp: 0.1,
         smoothWheel: true,
         touchMultiplier: 1.5,
       }}

@@ -76,6 +76,7 @@ export default function HeroArchBadges({
   const progressRef = useRef(0);
   const speedRef = useRef(1);
   const targetSpeedRef = useRef(1);
+  const isVisibleRef = useRef(true);
   const [stageWidth, setStageWidth] = useState(275);
 
   useEffect(() => {
@@ -89,10 +90,39 @@ export default function HeroArchBadges({
 
     updateWidth();
 
-    if (typeof ResizeObserver === 'undefined') return undefined;
-    const observer = new ResizeObserver(updateWidth);
-    observer.observe(node);
-    return () => observer.disconnect();
+    let resizeObserver;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(updateWidth);
+      resizeObserver.observe(node);
+    }
+
+    // Pause ticker completely when scrolled out of viewport so scrolling stays locked at 60/120fps
+    let intersectionObserver;
+    if (typeof IntersectionObserver !== 'undefined') {
+      intersectionObserver = new IntersectionObserver(
+        ([entry]) => {
+          isVisibleRef.current = entry.isIntersecting;
+        },
+        { threshold: 0.05 }
+      );
+      intersectionObserver.observe(node);
+    }
+
+    const handleVisibility = () => {
+      if (document.visibilityState !== 'visible') {
+        isVisibleRef.current = false;
+      } else if (node) {
+        const rect = node.getBoundingClientRect();
+        isVisibleRef.current = rect.bottom > 0 && rect.top < window.innerHeight;
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      resizeObserver?.disconnect();
+      intersectionObserver?.disconnect();
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
   }, []);
 
   useEffect(() => {
@@ -123,6 +153,8 @@ export default function HeroArchBadges({
 
     // Sync directly with GSAP's unified ticker for buttery 60/120Hz frame pacing
     const onTick = (_time, deltaTime) => {
+      if (!isVisibleRef.current) return;
+
       // deltaTime is ms since last frame; clamp to prevent jump after tab sleep
       const dtSec = Math.min(0.05, deltaTime / 1000);
 
@@ -133,9 +165,8 @@ export default function HeroArchBadges({
       if (speedRef.current > 0.001) {
         progressRef.current =
           (progressRef.current + (dtSec * speedRef.current) / LOOP_DURATION_SEC) % 1;
+        renderFrame(progressRef.current);
       }
-
-      renderFrame(progressRef.current);
     };
 
     gsap.ticker.add(onTick);
@@ -187,15 +218,15 @@ export default function HeroArchBadges({
           ref={(el) => {
             itemRefs.current[index] = el;
           }}
-          className="absolute top-0 left-0 flex w-[64px] flex-col items-center gap-0.5 overflow-hidden rounded-lg border border-white/85 bg-white/64 px-1 py-0.5 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),inset_0_-1px_3px_rgba(20,24,31,0.06),0_5px_12px_-4px_rgba(20,24,31,0.14)] backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 hover:border-white hover:bg-white/82 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink [backface-visibility:hidden] [contain:layout_style] will-change-[transform,opacity]"
+          className="absolute top-0 left-0 flex w-[64px] flex-col items-center gap-0.5 overflow-hidden rounded-lg border border-white/90 bg-gradient-to-b from-white/86 via-white/72 to-white/62 px-1 py-0.5 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_5px_12px_-4px_rgba(20,24,31,0.14)] transition-colors duration-200 hover:border-white hover:from-white/95 hover:to-white/82 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink [backface-visibility:hidden] [contain:layout_style_paint] will-change-[transform,opacity]"
         >
-          {/* Convex Liquid Glass Top Specular Sheen */}
+          {/* Convex Liquid Glass Top Specular Sheen (zero-cost CSS gradient, no Safari backdrop-filter thrash) */}
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-1 top-0.5 h-1/2 rounded-t-md bg-gradient-to-b from-white/60 via-white/15 to-transparent"
+            className="pointer-events-none absolute inset-x-1 top-0.5 h-1/2 rounded-t-md bg-gradient-to-b from-white/65 via-white/15 to-transparent"
           />
 
-          <span className="relative z-10 flex h-5 w-5 items-center justify-center rounded-full border border-white/90 bg-white/80 text-brand-ink shadow-[inset_0_1px_1px_rgba(255,255,255,1),0_1px_4px_rgba(20,24,31,0.1)]">
+          <span className="relative z-10 flex h-5 w-5 items-center justify-center rounded-full border border-white/95 bg-white/90 text-brand-ink shadow-[0_1px_3px_rgba(20,24,31,0.1)]">
             <Icon className="h-2.5 w-2.5" />
           </span>
           <span className="relative z-10 text-[8px] font-bold leading-[1.1] text-brand-ink">

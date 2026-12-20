@@ -363,13 +363,13 @@ export default function HeroSection({
 
         {/* Main #C7D936 Panel — Balanced above-the-fold height accounting for top contact bar */}
         <div className="hero-card-shell relative mt-4 flex w-full flex-1 flex-col lg:mt-3.5">
-          {/* Clipped Decorative #C7D936 Panel Backdrop (z-0 base) */}
+          {/* Clipped Decorative #C7D936 Panel Backdrop (z-0 base — radial glow avoids heavy Safari blur-3xl pass) */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[2rem] bg-brand-panel sm:rounded-[2.5rem]"
           >
             <div className="absolute -top-16 left-1/2 h-[135%] w-72 -translate-x-1/2 rotate-12 rounded-full bg-white/15" />
-            <div className="absolute -bottom-20 right-1/4 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
+            <div className="absolute -bottom-24 right-1/4 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.28)_0%,transparent_70%)]" />
           </div>
 
           {/* 3-Column Panel Content Grid */}
@@ -377,7 +377,7 @@ export default function HeroSection({
             {/* LEFT COLUMN: Messaging, Pill CTA & 5-Star Social Proof Card */}
             <div className="order-1 relative z-40 flex flex-col justify-between gap-8 text-brand-ink lg:col-span-4">
               <div className="hero-inner-item">
-                <p className="inline-flex items-center gap-1.5 rounded-full border border-white/75 bg-white/55 px-3.5 py-1 text-xs font-bold tracking-wide text-brand-ink shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_12px_rgba(20,24,31,0.08)] backdrop-blur-md">
+                <p className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/62 px-3.5 py-1 text-xs font-bold tracking-wide text-brand-ink shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_12px_rgba(20,24,31,0.08)]">
                   <ShieldCheck className="h-3.5 w-3.5 text-brand-ink" />
                   Trusted Japan Visa &amp; COE Experts
                 </p>
@@ -408,7 +408,7 @@ export default function HeroSection({
               </div>
 
               {/* Bottom-Left Frosted 5-Star Student Trust Card */}
-              <div className="hero-inner-item w-full max-w-[270px] rounded-2xl border border-brand-ink/10 bg-white/45 p-4 backdrop-blur-md">
+              <div className="hero-inner-item w-full max-w-[270px] rounded-2xl border border-white/60 bg-white/52 p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_6px_16px_rgba(20,24,31,0.06)]">
                 <div className="flex items-center -space-x-2.5">
                   {studentAvatars.map((avatar, index) => (
                     <div
@@ -450,8 +450,10 @@ export default function HeroSection({
                         src={cutoutBgLayer.src}
                         alt=""
                         aria-hidden="true"
+                        width={900}
+                        height={1600}
                         decoding="async"
-                        className="hero-bg-layer h-full w-auto max-w-none object-contain object-bottom opacity-95 brightness-[0.94] contrast-[1.06] select-none"
+                        className="hero-bg-layer h-full w-auto max-w-none object-contain object-bottom opacity-95 select-none"
                       />
                     </div>
                   )}
@@ -460,7 +462,7 @@ export default function HeroSection({
                       slides={cutoutSlides}
                       activeIndex={activeSlide}
                       prefersReducedMotion={prefersReducedMotion}
-                      imageClassName="h-full w-auto max-w-full object-contain object-bottom drop-shadow-[0_22px_28px_rgba(20,24,31,0.22)]"
+                      imageClassName="h-full w-auto max-w-full object-contain object-bottom"
                     />
                   </div>
                 </div>
@@ -494,8 +496,10 @@ export default function HeroSection({
               <img
                 src={cutoutBgLayer.src}
                 alt={cutoutBgLayer.alt}
+                width={900}
+                height={1600}
                 decoding="async"
-                className="h-full w-auto max-w-none object-contain object-bottom opacity-95 brightness-[0.94] contrast-[1.06]"
+                className="h-full w-auto max-w-none object-contain object-bottom opacity-95"
               />
             </div>
           )}
@@ -516,7 +520,7 @@ export default function HeroSection({
             <div
               role="tablist"
               aria-label="Choose hero pathway slide"
-              className="absolute bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border border-brand-ink/10 bg-white/75 px-3 py-1.5 shadow-sm backdrop-blur-md"
+              className="absolute bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full border border-brand-ink/10 bg-white/88 px-3 py-1.5 shadow-sm"
             >
               {cutoutSlides.map((slide, index) => {
                 const isActive = index === activeSlide;

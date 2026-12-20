@@ -62,6 +62,7 @@ export default function Navbar() {
   const [showTopBar, setShowTopBar] = useState(true);
   const searchBoxRef = useRef(null);
   const lastScrollYRef = useRef(0);
+  const showTopBarRef = useRef(true);
   const navigate = useNavigate();
 
   // Show top contact utility bar at top of page & when scrolling up; hide smoothly when scrolling down
@@ -71,6 +72,13 @@ export default function Navbar() {
     lastScrollYRef.current = window.scrollY;
     let rafId = 0;
 
+    const setVisible = (next) => {
+      if (showTopBarRef.current !== next) {
+        showTopBarRef.current = next;
+        setShowTopBar(next);
+      }
+    };
+
     const handleScroll = () => {
       if (rafId) return;
       rafId = window.requestAnimationFrame(() => {
@@ -79,18 +87,18 @@ export default function Navbar() {
         const delta = currentY - lastScrollYRef.current;
 
         if (currentY <= 12) {
-          setShowTopBar(true);
+          setVisible(true);
           lastScrollYRef.current = currentY;
           return;
         }
 
-        // Ignore tiny trackpad jitter (< 6px) to prevent flicker
-        if (Math.abs(delta) < 6) return;
+        // Ignore tiny trackpad jitter (< 10px) to prevent flicker in Safari momentum scroll
+        if (Math.abs(delta) < 10) return;
 
-        if (delta > 0 && currentY > 40) {
-          setShowTopBar(false);
+        if (delta > 0 && currentY > 48) {
+          setVisible(false);
         } else if (delta < 0) {
-          setShowTopBar(true);
+          setVisible(true);
         }
 
         lastScrollYRef.current = currentY;
@@ -137,7 +145,7 @@ export default function Navbar() {
     }`;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-zinc-200/75 bg-brand-surface/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-zinc-200/75 bg-brand-surface/98 [transform:translateZ(0)]">
       {/* Scroll-Aware Top Contact Utility Bar (Visible at top & on scroll-up; collapses cleanly on scroll-down) */}
       <div
         aria-hidden={!showTopBar}
@@ -297,8 +305,9 @@ export default function Navbar() {
           <img
             src={siteMedia.brand.logo.src}
             alt={siteMedia.brand.logo.alt}
-            width={1600}
-            height={800}
+            width={480}
+            height={240}
+            decoding="async"
             className="h-full w-auto origin-center scale-[1.28] object-contain mix-blend-multiply sm:scale-[1.32] lg:scale-[1.36]"
           />
         </Link>

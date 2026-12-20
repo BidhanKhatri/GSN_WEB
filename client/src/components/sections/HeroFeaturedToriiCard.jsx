@@ -257,18 +257,20 @@ export default function HeroFeaturedToriiCard({
                       key={program.slug}
                       src={program.image.src}
                       alt={program.image.alt}
+                      width={720}
+                      height={960}
                       loading={idx === 0 ? 'eager' : 'lazy'}
                       decoding="async"
                       aria-hidden={!isActive}
-                      className={`absolute inset-0 h-full w-full object-cover object-top will-change-[opacity,transform] ${
+                      className={`absolute inset-0 h-full w-full object-cover object-top [backface-visibility:hidden] ${
                         prefersReducedMotion
                           ? isActive
                             ? 'opacity-100'
                             : 'opacity-0'
-                          : 'transition-[opacity,transform] duration-700 ease-out ' +
+                          : 'transition-[opacity,transform] duration-600 ease-out ' +
                             (isActive
-                              ? 'z-10 scale-100 opacity-100 group-hover:scale-[1.06]'
-                              : 'z-0 scale-[1.06] opacity-0')
+                              ? 'z-10 scale-100 opacity-100 will-change-[opacity,transform] group-hover:scale-[1.05]'
+                              : 'z-0 scale-[1.04] opacity-0')
                       }`}
                     />
                   );
@@ -293,8 +295,10 @@ export default function HeroFeaturedToriiCard({
                 src={frame.src}
                 alt=""
                 aria-hidden="true"
+                width={640}
+                height={854}
                 decoding="async"
-                className="pointer-events-none relative z-20 h-full w-full object-contain drop-shadow-[0_14px_20px_rgba(20,24,31,0.22)] select-none"
+                className="pointer-events-none relative z-20 h-full w-full object-contain drop-shadow-[0_10px_14px_rgba(20,24,31,0.18)] select-none"
               />
             )}
           </Link>
@@ -306,7 +310,7 @@ export default function HeroFeaturedToriiCard({
                 type="button"
                 onClick={() => handleSelect(activeIndex - 1)}
                 aria-label="Previous featured program"
-                className="absolute top-[58%] left-0.5 z-30 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/75 bg-white/50 text-brand-ink shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_6px_14px_rgba(20,24,31,0.14)] backdrop-blur-md transition-all duration-200 hover:scale-110 hover:bg-white/70 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink"
+                className="absolute top-[58%] left-0.5 z-30 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/85 bg-white/75 text-brand-ink shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_4px_10px_rgba(20,24,31,0.14)] transition-transform duration-200 hover:scale-110 hover:bg-white/95 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -314,7 +318,7 @@ export default function HeroFeaturedToriiCard({
                 type="button"
                 onClick={() => handleSelect(activeIndex + 1)}
                 aria-label="Next featured program"
-                className="absolute top-[58%] right-0.5 z-30 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/75 bg-white/50 text-brand-ink shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_6px_14px_rgba(20,24,31,0.14)] backdrop-blur-md transition-all duration-200 hover:scale-110 hover:bg-white/70 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink"
+                className="absolute top-[58%] right-0.5 z-30 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/85 bg-white/75 text-brand-ink shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_4px_10px_rgba(20,24,31,0.14)] transition-transform duration-200 hover:scale-110 hover:bg-white/95 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -322,7 +326,7 @@ export default function HeroFeaturedToriiCard({
           )}
         </div>
 
-        {/* Compact Dynamic Liquid-Glass Jelly Pill — minimal label + elastic hover/click physics */}
+        {/* Compact Dynamic Liquid-Glass Jelly Pill — Safari-friendly single glass pass + elastic hover/click physics */}
         <Link
           ref={jellyCtaRef}
           to={activeProgram.to}
@@ -333,7 +337,7 @@ export default function HeroFeaturedToriiCard({
           onMouseDown={handleJellyDown}
           onMouseUp={handleJellyUp}
           style={{ '--gx': '50%', '--gy': '0%' }}
-          className="group/cta relative z-30 inline-flex min-w-[186px] max-w-[236px] items-center justify-center overflow-hidden rounded-full border border-white/75 bg-white/48 py-2 px-10 text-center text-brand-ink shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.92),inset_0_-2px_5px_rgba(20,24,31,0.08),0_10px_22px_-6px_rgba(20,24,31,0.18)] backdrop-blur-xl backdrop-saturate-150 transition-[background-color,border-color,box-shadow] duration-300 will-change-transform hover:border-white/90 hover:bg-white/62 hover:shadow-[inset_0_2px_2px_rgba(255,255,255,0.98),inset_0_-2px_6px_rgba(20,24,31,0.06),0_14px_26px_-6px_rgba(20,24,31,0.22)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink focus-visible:ring-offset-2 focus-visible:ring-offset-brand-panel"
+          className="group/cta relative z-30 inline-flex min-w-[186px] max-w-[236px] items-center justify-center overflow-hidden rounded-full border border-white/80 bg-white/56 py-2 px-10 text-center text-brand-ink shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.92),inset_0_-2px_5px_rgba(20,24,31,0.08),0_10px_20px_-6px_rgba(20,24,31,0.18)] backdrop-blur-sm transition-[background-color,border-color,box-shadow] duration-200 will-change-transform [backface-visibility:hidden] hover:border-white/95 hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink focus-visible:ring-offset-2 focus-visible:ring-offset-brand-panel"
         >
           {/* Convex Liquid Glass Top Specular Sheen */}
           <span
@@ -355,14 +359,14 @@ export default function HeroFeaturedToriiCard({
           <span
             ref={rippleRef}
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/70 opacity-0 blur-[2px]"
+            className="pointer-events-none absolute top-0 left-0 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/70 opacity-0"
           />
 
           <span className="relative z-10 truncate text-center text-xs font-bold tracking-tight text-brand-ink">
             {activeProgram.shortLabel || activeProgram.title}
           </span>
 
-          <span className="absolute top-1/2 right-1.5 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/80 bg-white/68 text-brand-ink shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_8px_rgba(20,24,31,0.12)] backdrop-blur-md transition-all duration-300 group-hover/cta:scale-110 group-hover/cta:border-brand-ink group-hover/cta:bg-brand-ink group-hover/cta:text-brand-panel">
+          <span className="absolute top-1/2 right-1.5 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/85 bg-white/80 text-brand-ink shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_8px_rgba(20,24,31,0.12)] transition-all duration-200 group-hover/cta:scale-110 group-hover/cta:border-brand-ink group-hover/cta:bg-brand-ink group-hover/cta:text-brand-panel">
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
           </span>
         </Link>

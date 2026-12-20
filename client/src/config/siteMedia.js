@@ -1,14 +1,14 @@
-import gsnLogo from '../assets/images/GSN_LOGO.jpeg';
-import heroImg1 from '../assets/images/hero_img1.png';
-import heroBg1 from '../assets/images/hero_bg_1.png';
-import heroBg2 from '../assets/images/hero_bg_2.png';
-import heroBgLayer from '../assets/images/hero_bg_layer2.png';
-import toriGateFrame from '../assets/images/tori_gate.png';
-import studyInJapanImg from '../assets/images/st_in_jp.jpeg';
-import sswVisaImg from '../assets/images/ssw_visa.jpeg';
-import gijinkokuVisaImg from '../assets/images/g_visa.jpeg';
-import jlptN5ClassImg from '../assets/images/n5_class.jpeg';
-import counselingImg from '../assets/images/c.jpeg';
+import gsnLogo from '../assets/optimized/GSN_LOGO.webp';
+import heroImg1 from '../assets/optimized/hero_img1.webp';
+import heroBg1 from '../assets/optimized/hero_bg_1.webp';
+import heroBg2 from '../assets/optimized/hero_bg_2.webp';
+import heroBgLayer from '../assets/optimized/hero_bg_layer2.webp';
+import toriGateFrame from '../assets/optimized/tori_gate.webp';
+import studyInJapanImg from '../assets/optimized/st_in_jp.webp';
+import sswVisaImg from '../assets/optimized/ssw_visa.webp';
+import gijinkokuVisaImg from '../assets/optimized/g_visa.webp';
+import jlptN5ClassImg from '../assets/optimized/n5_class.webp';
+import counselingImg from '../assets/optimized/c.webp';
 
 const heroCutoutSlides = [
   {

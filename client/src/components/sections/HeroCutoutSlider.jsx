@@ -14,7 +14,7 @@ const HeroCutoutSlider = memo(function HeroCutoutSlider({
   activeIndex = 0,
   prefersReducedMotion = false,
   className = '',
-  imageClassName = 'h-full w-auto max-w-none object-contain object-bottom drop-shadow-[0_22px_28px_rgba(20,24,31,0.22)]',
+  imageClassName = 'h-full w-auto max-w-none object-contain object-bottom',
 }) {
   if (!slides.length) {
     return (
@@ -48,19 +48,21 @@ const HeroCutoutSlider = memo(function HeroCutoutSlider({
           <div
             key={slide.id || slide.src}
             aria-hidden={!isActive}
-            className={`absolute inset-0 flex items-end justify-center transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              isActive ? 'z-20' : 'z-10'
+            className={`absolute inset-0 flex items-end justify-center transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] [backface-visibility:hidden] ${
+              isActive ? 'z-20 will-change-[opacity,transform]' : 'z-10'
             } ${motionClasses}`}
           >
             <img
               src={slide.src}
               alt={slide.alt}
-              width={1752}
-              height={2336}
+              width={960}
+              height={1280}
               decoding="async"
               fetchPriority={index === 0 ? 'high' : 'low'}
               draggable={false}
-              className={imageClassName}
+              className={`${imageClassName} ${
+                isActive ? 'drop-shadow-[0_12px_16px_rgba(20,24,31,0.16)]' : ''
+              }`}
             />
           </div>
         );
