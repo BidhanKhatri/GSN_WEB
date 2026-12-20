@@ -1,25 +1,108 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand Palette: Trustworthy Deep Blue, Crisp White & Subtle Accent */
-  --color-brand-primary: #0f2b5b;
-  --color-brand-primary-dark: #091d40;
-  --color-brand-primary-light: #1e4282;
-  --color-brand-white: #ffffff;
-  --color-brand-surface: #f4f7fb;
-  --color-brand-accent: #c83e4d;
-  --color-brand-accent-hover: #a9303d;
-  --color-brand-ink: #0f172a;
-  --color-brand-muted: #475569;
+  /* Modern Educational Typography: Poppins + Noto Sans JP */
+  --font-sans: "Poppins", "Noto Sans JP", ui-sans-serif, system-ui, -apple-system,
+    sans-serif;
 
-  /* Typography */
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Global Brand Theme: #FAFAFA Canvas, #C7D936 Panel/Accent & High-Contrast Obsidian Ink */
+  --color-brand-surface: #fafafa;
+  --color-brand-panel: #c7d936;
+  --color-brand-panel-hover: #b5c726;
+  --color-brand-accent: #c7d936;
+  --color-brand-accent-hover: #b5c726;
+  --color-brand-accent-text: #5c680a;
+  --color-brand-primary: #14181f;
+  --color-brand-primary-dark: #0a0d12;
+  --color-brand-primary-light: #272e3a;
+  --color-brand-white: #ffffff;
+  --color-brand-ink: #14181f;
+  --color-brand-muted: #52525b;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     font-family: var(--font-sans);
+    background-color: var(--color-brand-surface);
+    color: var(--color-brand-ink);
   }
+
+  body {
+    background-color: var(--color-brand-surface);
+    color: var(--color-brand-ink);
+  }
+
+  /* Prevent native smooth scrolling from competing with Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+}
+
+/* Brand styling for @daypicker/react */
+.gsn-daypicker .rdp-root {
+  --rdp-accent-color: #14181f;
+  --rdp-accent-background-color: #f3f7cf;
+  --rdp-today-color: #5c680a;
+  --rdp-day-height: 40px;
+  --rdp-day-width: 40px;
+  font-family: var(--font-sans);
+}
+
+.gsn-daypicker .rdp-selected .rdp-day_button {
+  background-color: #c7d936;
+  color: #14181f;
+  font-weight: 700;
+}
+
+/* Clean typography for sanitized HTML blog articles */
+.article-prose h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-brand-primary);
+}
+
+.article-prose h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-brand-primary);
+}
+
+.article-prose p {
+  margin-bottom: 1rem;
+  line-height: 1.8;
+  color: #3f3f46;
+}
+
+.article-prose ul,
+.article-prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+  color: #3f3f46;
+}
+
+.article-prose ul {
+  list-style-type: disc;
+}
+
+.article-prose ol {
+  list-style-type: decimal;
+}
+
+.article-prose li {
+  margin-bottom: 0.5rem;
+  line-height: 1.7;
+}
+
+.article-prose blockquote {
+  margin: 1.5rem 0;
+  border-left: 4px solid var(--color-brand-panel);
+  background-color: var(--color-brand-surface);
+  padding: 1rem 1.25rem;
+  font-style: italic;
+  color: var(--color-brand-ink);
 }

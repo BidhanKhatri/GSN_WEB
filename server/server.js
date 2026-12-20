@@ -3,13 +3,18 @@ import dotenv from 'dotenv';
 import express from 'express';
 import mongoose from 'mongoose';
 import connectDB from './config/db.js';
+import appointmentRoutes from './routes/appointmentRoutes.js';
 import inquiryRoutes from './routes/inquiryRoutes.js';
+import postRoutes from './routes/postRoutes.js';
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5001;
 const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
+
+// Trust reverse proxy headers in production so rate limiting uses client IP accurately
+app.set('trust proxy', 1);
 
 // Middleware
 app.use(
@@ -19,7 +24,7 @@ app.use(
     credentials: true,
   })
 );
-app.use(express.json());
+app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 
 // Health check route
@@ -42,6 +47,8 @@ app.get('/api/health', (req, res) => {
 
 // API Routes
 app.use('/api/inquiries', inquiryRoutes);
+app.use('/api/appointments', appointmentRoutes);
+app.use('/api/posts', postRoutes);
 
 // 404 Handler
 app.use((req, res) => {

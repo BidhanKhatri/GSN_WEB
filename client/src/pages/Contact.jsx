@@ -45,7 +45,7 @@ export default function Contact() {
       <div className="grid gap-10 lg:grid-cols-5">
         {/* Office Info */}
         <div className="lg:col-span-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-brand-accent">
+          <span className="inline-block rounded-full bg-brand-panel px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-ink">
             Get in Touch
           </span>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-brand-primary">

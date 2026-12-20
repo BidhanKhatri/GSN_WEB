@@ -28,7 +28,7 @@ export default function StudyInJapan() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="max-w-3xl">
-        <span className="text-xs font-semibold uppercase tracking-wider text-brand-accent">
+        <span className="inline-block rounded-full bg-brand-panel px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-ink">
           Study Abroad Program
         </span>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-brand-primary sm:text-4xl">
@@ -49,7 +49,7 @@ export default function StudyInJapan() {
             className="rounded-xl border border-slate-200 bg-brand-surface p-6"
           >
             <div className="flex items-center gap-2 text-brand-primary">
-              <Calendar className="h-5 w-5 text-brand-accent" />
+              <Calendar className="h-5 w-5 text-brand-accent-text" />
               <h2 className="text-xl font-bold">{intake.name}</h2>
             </div>
             <p className="mt-2 text-sm font-medium text-brand-primary-light">
@@ -67,7 +67,7 @@ export default function StudyInJapan() {
       {/* Application Process */}
       <div className="mt-12 rounded-xl border border-slate-200 bg-brand-white p-8 shadow-sm">
         <h2 className="flex items-center gap-2 text-xl font-bold text-brand-primary">
-          <Plane className="h-5 w-5 text-brand-accent" />
+          <Plane className="h-5 w-5 text-brand-accent-text" />
           Our 5-Step Application Roadmap
         </h2>
         <ul className="mt-5 space-y-3">

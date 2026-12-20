@@ -28,7 +28,7 @@ export default function JlptClasses() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="max-w-3xl">
-        <span className="text-xs font-semibold uppercase tracking-wider text-brand-accent">
+        <span className="inline-block rounded-full bg-brand-panel px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-ink">
           Japanese Language Training
         </span>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-brand-primary sm:text-4xl">
@@ -64,7 +64,7 @@ export default function JlptClasses() {
         </p>
         <Link
           to="/contact"
-          className="mt-6 inline-flex items-center rounded-lg bg-brand-accent px-5 py-3 text-sm font-semibold text-brand-white hover:bg-brand-accent-hover"
+          className="mt-6 inline-flex items-center rounded-full bg-brand-panel px-5 py-3 text-sm font-bold text-brand-ink hover:bg-brand-panel-hover"
         >
           Enroll in JLPT N5
         </Link>
