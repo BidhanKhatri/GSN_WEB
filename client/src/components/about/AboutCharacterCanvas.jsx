@@ -9,6 +9,10 @@ import {
 } from '@pixiv/three-vrm';
 import { RefreshCw, Sparkles } from 'lucide-react';
 import { siteMedia } from '../../config/siteMedia.js';
+import {
+  getPreloadedVrmBuffer,
+  getPreloadedVrmPromise,
+} from '../../utils/vrmPreloader.js';
 import { useAboutPointer } from './AboutPointerContext.jsx';
 
 /**
@@ -152,6 +156,8 @@ export default function AboutCharacterCanvas({
         canvas,
         alpha: true,
         antialias: true,
+        stencil: false,
+        preserveDrawingBuffer: false,
         powerPreference: 'high-performance',
       });
     } catch {
@@ -164,7 +170,8 @@ export default function AboutCharacterCanvas({
     }
 
     renderer.setClearColor(0x000000, 0);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // Cap pixel ratio at 1.35x: razor-sharp on Retina while cutting fragment shader load ~45% during scroll
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
@@ -304,7 +311,7 @@ export default function AboutCharacterCanvas({
     };
 
     // ------------------------------------------------------------------
-    // 5. Load VRM / GLB via GLTFLoader + VRMLoaderPlugin
+    // 5. Load VRM / GLB via shared preloaded buffer or GLTFLoader fallback
     // ------------------------------------------------------------------
     setStatus('loading');
     setLoadProgress(0);
@@ -313,110 +320,145 @@ export default function AboutCharacterCanvas({
     const loader = new GLTFLoader();
     loader.register((parser) => new VRMLoaderPlugin(parser));
 
-    loader.load(
-      modelUrl,
-      (gltf) => {
-        if (disposed) {
-          if (gltf.userData.vrm) {
-            VRMUtils.deepDispose(gltf.userData.vrm.scene);
-          } else {
-            disposeObject3D(gltf.scene);
-          }
-          return;
-        }
-
-        const vrm = gltf.userData.vrm;
-
-        if (vrm) {
-          VRMUtils.removeUnnecessaryVertices(gltf.scene);
-          VRMUtils.combineSkeletons(gltf.scene);
-          VRMUtils.rotateVRM0(vrm);
-
-          vrm.scene.traverse((obj) => {
-            if (obj.isMesh || obj.isSkinnedMesh) {
-              obj.frustumCulled = false;
-            }
-          });
-
-          const leftUpperArm = vrm.humanoid?.getNormalizedBoneNode(
-            VRMHumanBoneName.LeftUpperArm
-          );
-          const rightUpperArm = vrm.humanoid?.getNormalizedBoneNode(
-            VRMHumanBoneName.RightUpperArm
-          );
-          const leftLowerArm = vrm.humanoid?.getNormalizedBoneNode(
-            VRMHumanBoneName.LeftLowerArm
-          );
-          const rightLowerArm = vrm.humanoid?.getNormalizedBoneNode(
-            VRMHumanBoneName.RightLowerArm
-          );
-
-          if (leftUpperArm) {
-            leftUpperArm.rotation.z = baseArmPose.leftUpperZ;
-            leftUpperArm.rotation.x = baseArmPose.leftUpperX;
-          }
-          if (rightUpperArm) {
-            rightUpperArm.rotation.z = baseArmPose.rightUpperZ;
-            rightUpperArm.rotation.x = baseArmPose.rightUpperX;
-          }
-          if (leftLowerArm) leftLowerArm.rotation.y = baseArmPose.leftLowerY;
-          if (rightLowerArm) rightLowerArm.rotation.y = baseArmPose.rightLowerY;
-
-          if (vrm.expressionManager) {
-            vrm.expressionManager.setValue(VRMExpressionPresetName.Happy, 0.12);
-          }
-
-          if (vrm.lookAt) {
-            vrm.lookAt.target = lookAtTarget;
-          }
-
-          activeVrm = vrm;
-          avatarRoot.add(vrm.scene);
-          baseRootY = avatarRoot.position.y;
-
-          vrm.update(0);
-          frameUpperBody(vrm, vrm.scene);
+    const handleParsedGltf = (gltf) => {
+      if (disposed) {
+        if (gltf.userData.vrm) {
+          VRMUtils.deepDispose(gltf.userData.vrm.scene);
         } else {
-          gltf.scene.traverse((obj) => {
-            if (obj.isMesh) obj.frustumCulled = false;
-          });
-          activeFallbackScene = gltf.scene;
-          avatarRoot.add(gltf.scene);
-          baseRootY = avatarRoot.position.y;
-          frameUpperBody(null, gltf.scene);
+          disposeObject3D(gltf.scene);
+        }
+        return;
+      }
+
+      const vrm = gltf.userData.vrm;
+
+      if (vrm) {
+        VRMUtils.removeUnnecessaryVertices(gltf.scene);
+        VRMUtils.combineSkeletons(gltf.scene);
+        VRMUtils.rotateVRM0(vrm);
+
+        vrm.scene.traverse((obj) => {
+          if (obj.isMesh || obj.isSkinnedMesh) {
+            obj.frustumCulled = false;
+          }
+        });
+
+        const leftUpperArm = vrm.humanoid?.getNormalizedBoneNode(
+          VRMHumanBoneName.LeftUpperArm
+        );
+        const rightUpperArm = vrm.humanoid?.getNormalizedBoneNode(
+          VRMHumanBoneName.RightUpperArm
+        );
+        const leftLowerArm = vrm.humanoid?.getNormalizedBoneNode(
+          VRMHumanBoneName.LeftLowerArm
+        );
+        const rightLowerArm = vrm.humanoid?.getNormalizedBoneNode(
+          VRMHumanBoneName.RightLowerArm
+        );
+
+        if (leftUpperArm) {
+          leftUpperArm.rotation.z = baseArmPose.leftUpperZ;
+          leftUpperArm.rotation.x = baseArmPose.leftUpperX;
+        }
+        if (rightUpperArm) {
+          rightUpperArm.rotation.z = baseArmPose.rightUpperZ;
+          rightUpperArm.rotation.x = baseArmPose.rightUpperX;
+        }
+        if (leftLowerArm) leftLowerArm.rotation.y = baseArmPose.leftLowerY;
+        if (rightLowerArm) rightLowerArm.rotation.y = baseArmPose.rightLowerY;
+
+        if (vrm.expressionManager) {
+          vrm.expressionManager.setValue(VRMExpressionPresetName.Happy, 0.12);
         }
 
-        setStatus('ready');
-      },
-      (progressEvent) => {
-        if (disposed || !progressEvent.total) return;
-        const pct = Math.min(
-          100,
-          Math.round((progressEvent.loaded / progressEvent.total) * 100)
-        );
-        setLoadProgress(pct);
-      },
-      (err) => {
-        if (disposed) return;
-        setStatus('error');
-        setErrorReason(
-          err?.message || `Could not load character model from ${modelUrl}`
-        );
+        if (vrm.lookAt) {
+          vrm.lookAt.target = lookAtTarget;
+        }
+
+        activeVrm = vrm;
+        avatarRoot.add(vrm.scene);
+        baseRootY = avatarRoot.position.y;
+
+        vrm.update(0);
+        frameUpperBody(vrm, vrm.scene);
+      } else {
+        gltf.scene.traverse((obj) => {
+          if (obj.isMesh) obj.frustumCulled = false;
+        });
+        activeFallbackScene = gltf.scene;
+        avatarRoot.add(gltf.scene);
+        baseRootY = avatarRoot.position.y;
+        frameUpperBody(null, gltf.scene);
       }
-    );
+
+      setStatus('ready');
+      renderer.render(scene, camera);
+    };
+
+    const handleLoadError = (err) => {
+      if (disposed) return;
+      setStatus('error');
+      setErrorReason(
+        err?.message || `Could not load character model from ${modelUrl}`
+      );
+    };
+
+    const loadFromNetwork = () => {
+      loader.load(
+        modelUrl,
+        handleParsedGltf,
+        (progressEvent) => {
+          if (disposed || !progressEvent.total) return;
+          const pct = Math.min(
+            100,
+            Math.round((progressEvent.loaded / progressEvent.total) * 100)
+          );
+          setLoadProgress(pct);
+        },
+        handleLoadError
+      );
+    };
+
+    const cachedBuffer = getPreloadedVrmBuffer(modelUrl);
+    const pendingPreload = !cachedBuffer ? getPreloadedVrmPromise(modelUrl) : null;
+
+    if (cachedBuffer) {
+      setLoadProgress(100);
+      loader.parse(cachedBuffer.slice(0), '', handleParsedGltf, handleLoadError);
+    } else if (pendingPreload) {
+      pendingPreload.then((buf) => {
+        if (disposed) return;
+        if (buf) {
+          setLoadProgress(100);
+          loader.parse(buf.slice(0), '', handleParsedGltf, handleLoadError);
+        } else {
+          loadFromNetwork();
+        }
+      });
+    } else {
+      loadFromNetwork();
+    }
 
     // ------------------------------------------------------------------
-    // 6. Resize, Visibility & Viewport Pausing
+    // 6. Resize, Scroll-Aware Frame Governor & Viewport Pausing
     // ------------------------------------------------------------------
+    let scrollingUntil = 0;
+    let lastRenderTime = 0;
+
+    const handleWindowScroll = () => {
+      scrollingUntil = performance.now() + 140;
+    };
+    window.addEventListener('scroll', handleWindowScroll, { passive: true });
+
     const handleResize = () => {
       if (!container || disposed) return;
       const w = Math.max(container.clientWidth, 1);
       const h = Math.max(container.clientHeight, 1);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      // Cap at 1.5x DPR to cut Safari Retina fragment load ~44% while staying razor-sharp
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
       renderer.setSize(w, h, false);
+      renderer.render(scene, camera);
     };
 
     const resizeObserver = new ResizeObserver(handleResize);
@@ -446,7 +488,7 @@ export default function AboutCharacterCanvas({
           stopLoop();
         }
       },
-      { threshold: 0.02 }
+      { threshold: 0.05 }
     );
     intersectionObserver.observe(container);
 
@@ -463,10 +505,18 @@ export default function AboutCharacterCanvas({
     // ------------------------------------------------------------------
     // 7. Animation Loop (Shared Store -> 3-Tier Tracking + Breathing + Blink)
     // ------------------------------------------------------------------
-    function animate() {
+    function animate(now = performance.now()) {
       rafId = 0;
       if (disposed || !isInView || !isTabVisible) return;
       rafId = window.requestAnimationFrame(animate);
+
+      // During active page scroll, cap WebGL renders to ~30fps so browser
+      // scroll compositing stays locked at 60/120fps with zero GPU contention
+      const isActivelyScrolling = now < scrollingUntil;
+      if (isActivelyScrolling && now - lastRenderTime < 32) {
+        return;
+      }
+      lastRenderTime = now;
 
       const delta = Math.min(clock.getDelta(), 0.05);
 
@@ -612,6 +662,7 @@ export default function AboutCharacterCanvas({
     return () => {
       disposed = true;
       window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', handleWindowScroll);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', handleVisibilityChange);

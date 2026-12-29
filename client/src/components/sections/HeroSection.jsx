@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { TypeAnimation } from 'react-type-animation';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -26,7 +25,7 @@ const SLIDE_HEADLINES = [
     repeat: Infinity,
     speed: 55,
     deletionSpeed: 65,
-    sizeClass: 'text-5xl sm:text-6xl xl:text-[4.5rem]',
+    sizeClass: 'text-[clamp(2.35rem,3.9vw,4.25rem)]',
     panelTitle: 'Start Your Study in Japan',
     panelDescription:
       'Start your Japan study journey from Putalisadak with expert COE processing, school matching, and JLPT N5.',
@@ -39,8 +38,8 @@ const SLIDE_HEADLINES = [
     repeat: Infinity,
     speed: 55,
     deletionSpeed: 65,
-    sizeClass: 'text-5xl sm:text-6xl xl:text-[4.5rem]',
-    textOffsetClass: 'pl-3 sm:pl-4',
+    sizeClass: 'text-[clamp(2.35rem,3.9vw,4.25rem)]',
+    textOffsetClass: 'pl-2 sm:pl-3',
     panelTitle: 'Your SSW Career in Japan',
     panelDescription:
       'Qualify for Japan’s Specified Skilled Worker pathway with JFT-Basic, JLPT N4 classes, and skill exam prep.',
@@ -53,7 +52,7 @@ const SLIDE_HEADLINES = [
     repeat: Infinity,
     speed: 60,
     deletionSpeed: 72,
-    sizeClass: 'text-3xl sm:text-4xl xl:text-[2.85rem]',
+    sizeClass: 'text-[clamp(1.6rem,2.4vw,2.65rem)]',
     panelTitle: 'Launch Your Japan Career',
     panelDescription:
       'Turn your graduate degree into an Engineer or Specialist role in Japan with business Japanese and guidance.',
@@ -297,18 +296,18 @@ export default function HeroSection({
     <section
       ref={heroRef}
       aria-label="Global Study Network Hero"
-      className="flex w-full flex-col bg-brand-surface px-3 pt-2.5 pb-4 sm:px-5 sm:pt-3 sm:pb-5 lg:min-h-[calc(95svh-116px)] lg:px-6 lg:pt-3 lg:pb-4"
+      className="flex w-full flex-col bg-brand-surface px-3 pt-2 pb-3 sm:px-5 sm:pt-2.5 sm:pb-4 lg:min-h-[clamp(500px,calc(100svh-120px),740px)] lg:px-6 lg:pt-2.5 lg:pb-4"
     >
-      {/* Subtle outer margin wrapper stretching to fill ~95vh */}
+      {/* Subtle outer margin wrapper fitting cleanly above the fold on laptops & large displays */}
       <div className="mx-1 flex flex-1 flex-col sm:mx-2">
-        {/* Top Editorial Split Headline Band (Fixed height so #C7D936 panel NEVER shifts across slides) */}
-        <div className="relative z-20 flex w-full shrink-0 flex-col items-center justify-between gap-2 px-3 text-center sm:px-5 lg:h-[88px] lg:flex-row lg:items-end lg:gap-4 lg:px-8 lg:pb-5 lg:text-left xl:h-[98px]">
+        {/* Top Editorial Split Headline Band (Fluid scale, fixed vertical height so #C7D936 panel never shifts) */}
+        <div className="relative z-20 mx-auto flex w-full max-w-[1680px] shrink-0 flex-col items-center justify-between gap-1.5 px-2 text-center sm:px-5 lg:h-[72px] lg:flex-row lg:items-end lg:gap-4 lg:px-8 lg:pb-3.5 lg:text-left xl:h-[82px]">
           {/* Left Headline Pair */}
-          <div className="hero-headline-part flex flex-wrap items-baseline justify-center gap-x-3 lg:justify-start">
-            <span className="text-2xl font-bold italic tracking-tight text-brand-ink sm:text-3xl xl:text-4xl">
+          <div className="hero-headline-part flex flex-wrap items-baseline justify-center gap-x-2.5 lg:justify-start">
+            <span className="text-[clamp(1.2rem,1.8vw,2rem)] font-bold italic tracking-tight text-brand-ink">
               Own your
             </span>
-            <span className="text-5xl font-black uppercase leading-none tracking-tighter text-brand-ink sm:text-6xl xl:text-[4.75rem]">
+            <span className="text-[clamp(2.35rem,3.9vw,4.25rem)] font-black uppercase leading-none tracking-tighter text-brand-ink">
               FUTURE
             </span>
           </div>
@@ -316,12 +315,12 @@ export default function HeroSection({
           {/* Center spacer reserved for the overflowing cutout subject on desktop */}
           <div
             aria-hidden="true"
-            className="hidden shrink-0 lg:block lg:w-64 xl:w-80"
+            className="hidden shrink-0 lg:block lg:w-44 xl:w-64 2xl:w-80"
           />
 
-          {/* Right Headline Pair (Fixed box height & width — zero vertical/horizontal shift across slides) */}
-          <div className="hero-headline-part flex h-[54px] items-end justify-center gap-x-2.5 sm:h-[66px] lg:justify-end lg:pl-4 xl:h-[78px]">
-            <span className="inline-flex w-[8.6ch] shrink-0 justify-end overflow-hidden px-1.5 py-1 text-2xl sm:text-3xl xl:text-4xl">
+          {/* Right Headline Pair (Fixed box height & fluid width — zero vertical/horizontal shift across slides) */}
+          <div className="hero-headline-part flex h-[46px] items-end justify-center gap-x-2 sm:h-[58px] lg:h-[62px] lg:justify-end lg:pl-2 xl:h-[72px]">
+            <span className="inline-flex w-[8.2ch] shrink-0 justify-end overflow-hidden px-1 py-0.5 text-[clamp(1.2rem,1.8vw,2rem)]">
               <span
                 ref={prefixRef}
                 className="inline-block whitespace-nowrap font-bold italic leading-none tracking-tight text-brand-ink"
@@ -330,7 +329,7 @@ export default function HeroSection({
               </span>
             </span>
             <span
-              className={`inline-flex h-[54px] w-[190px] shrink-0 items-end justify-start whitespace-nowrap text-left font-black uppercase leading-none tracking-tighter text-brand-ink sm:h-[66px] sm:w-[225px] lg:w-[230px] xl:h-[78px] xl:w-[270px] ${currentHeadline.sizeClass} ${currentHeadline.textOffsetClass || ''}`}
+              className={`inline-flex h-[46px] w-[158px] shrink-0 items-end justify-start whitespace-nowrap text-left font-black uppercase leading-none tracking-tighter text-brand-ink sm:h-[58px] sm:w-[200px] lg:h-[62px] lg:w-[210px] xl:h-[72px] xl:w-[255px] ${currentHeadline.sizeClass} ${currentHeadline.textOffsetClass || ''}`}
             >
               {prefersReducedMotion ? (
                 currentHeadline.staticText
@@ -351,18 +350,18 @@ export default function HeroSection({
           {/* Left-side subtle lime brushstroke swoop (keeps center open for hero_bg_layer2.png) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-1 left-8 hidden h-3 w-[28%] -rotate-1 rounded-full bg-brand-panel/50 lg:block xl:w-[30%]"
+            className="pointer-events-none absolute bottom-1 left-8 hidden h-2.5 w-[27%] -rotate-1 rounded-full bg-brand-panel/50 lg:block xl:w-[29%]"
           />
 
           {/* Right-side subtle lime brushstroke swoop (keeps center open for hero_bg_layer2.png) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-8 bottom-1 hidden h-3 w-[28%] rotate-1 rounded-full bg-brand-panel/50 lg:block xl:w-[30%]"
+            className="pointer-events-none absolute right-8 bottom-1 hidden h-2.5 w-[27%] rotate-1 rounded-full bg-brand-panel/50 lg:block xl:w-[29%]"
           />
         </div>
 
-        {/* Main #C7D936 Panel — Balanced above-the-fold height accounting for top contact bar */}
-        <div className="hero-card-shell relative mt-4 flex w-full flex-1 flex-col lg:mt-3.5">
+        {/* Main #C7D936 Panel — Fits 100% above the fold without bottom clipping across desktop & large screens */}
+        <div className="hero-card-shell relative mt-3 flex w-full flex-1 flex-col lg:mt-2.5">
           {/* Clipped Decorative #C7D936 Panel Backdrop (z-0 base — radial glow avoids heavy Safari blur-3xl pass) */}
           <div
             aria-hidden="true"
@@ -373,47 +372,49 @@ export default function HeroSection({
           </div>
 
           {/* 3-Column Panel Content Grid */}
-          <div className="relative z-40 grid flex-1 items-stretch gap-6 px-5 pt-6 pb-0 sm:px-8 sm:pt-8 lg:min-h-[calc(95svh-235px)] lg:grid-cols-12 lg:gap-6 lg:px-12 lg:py-7">
+          <div className="relative z-40 mx-auto grid w-full max-w-[1680px] flex-1 items-stretch gap-5 px-5 pt-6 pb-0 sm:px-8 sm:pt-7 lg:grid-cols-12 lg:gap-5 lg:px-10 lg:py-5 xl:px-12 xl:py-6">
             {/* LEFT COLUMN: Messaging, Pill CTA & 5-Star Social Proof Card */}
-            <div className="order-1 relative z-40 flex flex-col justify-between gap-8 text-brand-ink lg:col-span-4">
+            <div className="order-1 relative z-40 flex flex-col justify-between gap-5 text-brand-ink lg:col-span-4 lg:gap-4">
               <div className="hero-inner-item">
                 <p className="inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/62 px-3.5 py-1 text-xs font-bold tracking-wide text-brand-ink shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_12px_rgba(20,24,31,0.08)]">
                   <ShieldCheck className="h-3.5 w-3.5 text-brand-ink" />
                   Trusted Japan Visa &amp; COE Experts
                 </p>
 
-                {/* Dynamic Hero Title & Paragraph locked to exact 2-line + 3-line heights (zero layout shift) */}
-                <div ref={copyGroupRef} className="mt-4">
-                  <h1 className="h-[68px] overflow-hidden text-3xl font-extrabold leading-[1.12] tracking-tight text-brand-ink sm:h-[82px] sm:text-[2.25rem]">
+                {/* Dynamic Hero Title & Paragraph with smooth responsive sizing */}
+                <div ref={copyGroupRef} className="mt-3.5">
+                  <h1 className="min-h-[60px] text-2xl font-extrabold leading-[1.12] tracking-tight text-brand-ink sm:min-h-[72px] sm:text-3xl xl:text-[2.2rem]">
                     {currentHeadline.panelTitle}
                   </h1>
 
-                  <p className="mt-3 h-[72px] max-w-xs overflow-hidden text-sm font-medium leading-[1.6] text-brand-ink/80">
+                  <p className="mt-2.5 min-h-[64px] max-w-xs text-xs font-medium leading-[1.58] text-brand-ink/80 sm:text-sm">
                     {currentHeadline.panelDescription}
                   </p>
                 </div>
 
-                {/* White Pill CTA with High-Contrast Dark Circular Arrow Button */}
-                <div className="mt-6">
-                  <Link
-                    to="/appointments"
-                    className="group inline-flex items-center gap-3 rounded-full bg-brand-white py-1.5 pl-6 pr-1.5 text-sm font-semibold text-brand-ink shadow-md shadow-brand-ink/10 transition-all hover:bg-brand-ink hover:text-brand-white"
+                {/* White Pill CTA with High-Contrast Dark Circular Arrow Button (disabled for demo preview) */}
+                <div className="mt-4 lg:mt-5">
+                  <button
+                    type="button"
+                    disabled
+                    aria-disabled="true"
+                    className="inline-flex cursor-not-allowed items-center gap-3 rounded-full bg-brand-white py-1.5 pl-6 pr-1.5 text-sm font-semibold text-brand-ink opacity-80 shadow-md shadow-brand-ink/10"
                   >
                     <span>Book Counseling</span>
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-ink text-brand-panel transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-brand-panel group-hover:text-brand-ink">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-ink text-brand-panel">
                       <ArrowRight className="h-4 w-4" />
                     </span>
-                  </Link>
+                  </button>
                 </div>
               </div>
 
               {/* Bottom-Left Frosted 5-Star Student Trust Card */}
-              <div className="hero-inner-item w-full max-w-[270px] rounded-2xl border border-white/60 bg-white/52 p-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_6px_16px_rgba(20,24,31,0.06)]">
+              <div className="hero-inner-item w-full max-w-[264px] rounded-2xl border border-white/60 bg-white/52 p-3.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.85),0_6px_16px_rgba(20,24,31,0.06)] xl:p-4">
                 <div className="flex items-center -space-x-2.5">
                   {studentAvatars.map((avatar, index) => (
                     <div
                       key={avatar.initials || index}
-                      className={`flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border-2 border-brand-panel text-xs font-bold shadow-sm ${avatar.bg}`}
+                      className={`flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border-2 border-brand-panel text-xs font-bold shadow-sm xl:h-10 xl:w-10 ${avatar.bg}`}
                     >
                       {avatar.src ? (
                         <img
@@ -428,7 +429,7 @@ export default function HeroSection({
                   ))}
                 </div>
 
-                <div className="mt-3 flex items-center gap-2 text-xs text-brand-ink">
+                <div className="mt-2.5 flex items-center gap-2 text-xs text-brand-ink">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-ink text-brand-panel">
                     <Star className="h-3.5 w-3.5 fill-current" />
                   </span>
@@ -443,9 +444,9 @@ export default function HeroSection({
             {/* CENTER SPACER COLUMN (Mobile/tablet mounts slider here; desktop mounts directly on hero-card-shell) */}
             <div className="order-3 relative flex items-end justify-center lg:order-2 lg:col-span-4">
               {!isDesktop && (
-                <div className="hero-cutout-reveal relative flex h-[430px] w-full items-end justify-center sm:h-[520px]">
+                <div className="hero-cutout-reveal relative flex h-[340px] w-full items-end justify-center sm:h-[430px] md:h-[460px]">
                   {cutoutBgLayer?.src && (
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-[106%] items-end justify-center overflow-hidden">
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-[105%] items-end justify-center overflow-hidden">
                       <img
                         src={cutoutBgLayer.src}
                         alt=""
@@ -469,9 +470,9 @@ export default function HeroSection({
               )}
             </div>
 
-            {/* RIGHT COLUMN: Compact ∩-Arch Floating Badges sitting right above the Featured Program Card */}
+            {/* RIGHT COLUMN: Viewport-scaled ∩-Arch Floating Badges + Featured Program Card */}
             <div className="order-2 relative z-40 flex flex-col items-center justify-end lg:order-3 lg:col-span-4 lg:items-end">
-              <div className="flex w-full max-w-[308px] flex-col items-center">
+              <div className="flex w-full max-w-[260px] flex-col items-center sm:max-w-[285px] lg:max-w-[min(272px,33svh)] xl:max-w-[min(296px,36svh)]">
                 {/* Curved ∩-arch floating badges hugging the top of the Featured Program card */}
                 <HeroArchBadges
                   badges={featureBadges}
@@ -491,7 +492,7 @@ export default function HeroSection({
           {isDesktop && cutoutBgLayer?.src && (
             <div
               aria-hidden="true"
-              className="hero-bg-layer pointer-events-none absolute bottom-0 left-1/2 z-10 flex h-[calc(100%+6.25rem)] w-[615px] max-w-[54vw] -translate-x-1/2 items-end justify-center overflow-hidden select-none xl:h-[calc(100%+7.5rem)] xl:w-[710px]"
+              className="hero-bg-layer pointer-events-none absolute bottom-0 left-1/2 z-10 flex h-[calc(100%+4.5rem)] w-[min(560px,46vw)] -translate-x-1/2 items-end justify-center overflow-hidden select-none xl:h-[calc(100%+5.5rem)] xl:w-[min(660px,44vw)] 2xl:w-[700px]"
             >
               <img
                 src={cutoutBgLayer.src}
@@ -506,7 +507,7 @@ export default function HeroSection({
 
           {/* DESKTOP OVERFLOWING AUTO-SLIDER CUTOUT CONTAINER (z-30): Strictly IN FRONT of hero_bg_layer2, overflows top only, flush at bottom-0 */}
           {isDesktop && (
-            <div className="hero-cutout-reveal pointer-events-none absolute bottom-0 left-1/2 z-30 flex h-[calc(100%+8.25rem)] w-[515px] max-w-[45vw] -translate-x-1/2 items-end justify-center overflow-hidden xl:h-[calc(100%+9.75rem)] xl:w-[615px]">
+            <div className="hero-cutout-reveal pointer-events-none absolute bottom-0 left-1/2 z-30 flex h-[calc(100%+5.75rem)] w-[min(460px,38vw)] -translate-x-1/2 items-end justify-center overflow-hidden xl:h-[calc(100%+7rem)] xl:w-[min(560px,38vw)] 2xl:w-[600px]">
               <HeroCutoutSlider
                 slides={cutoutSlides}
                 activeIndex={activeSlide}

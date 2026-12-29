@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useLenis } from 'lenis/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -142,8 +141,8 @@ function ServiceCard({ service, image, overlay, rotation = 0, compact = false })
   return (
     <div
       className={`services-hscroll-card-inner relative ${compact
-        ? 'h-[475px] w-full'
-        : 'h-[min(62vh,515px)] w-[min(23vw,310px)] xl:h-[min(64vh,535px)] xl:w-[min(21vw,325px)]'
+        ? 'h-[clamp(390px,62svh,465px)] w-full'
+        : 'h-[clamp(320px,calc(100svh-310px),490px)] w-[clamp(242px,calc((100svh-310px)*0.64),312px)] xl:h-[clamp(340px,calc(100svh-310px),515px)] xl:w-[clamp(256px,calc((100svh-310px)*0.63),326px)]'
         }`}
       style={{
         transform: rotation ? `rotate(${rotation}deg)` : undefined,
@@ -165,17 +164,17 @@ function ServiceCard({ service, image, overlay, rotation = 0, compact = false })
         />
 
         {/* Top header row: centered numbered index (01–06) clear of top-left leaf overlay + pill badge on right */}
-        <div className="relative z-10 flex items-center justify-end px-4 pt-3.5 pb-2">
+        <div className="relative z-10 flex shrink-0 items-center justify-end px-4 pt-3 pb-1.5 xl:pt-3.5 xl:pb-2">
           <span className="absolute left-1/2 -translate-x-1/2 font-mono text-xs font-extrabold tracking-[0.18em] text-[#E7F198]">
             {service.number}
           </span>
-          <span className="rounded-full bg-[#C7D936] px-3 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#14181F] shadow-xs">
+          <span className="rounded-full bg-[#C7D936] px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-[0.14em] text-[#14181F] shadow-xs xl:px-3 xl:text-[9.5px]">
             {service.badge}
           </span>
         </div>
 
         {/* Inset rounded photo frame */}
-        <div className="relative z-10 mx-4 flex-1 overflow-hidden rounded-[1.2rem] bg-black/15 shadow-md ring-1 ring-white/15">
+        <div className="relative z-10 mx-3.5 min-h-0 flex-1 overflow-hidden rounded-[1.15rem] bg-black/15 shadow-md ring-1 ring-white/15 xl:mx-4 xl:rounded-[1.2rem]">
           {image?.src ? (
             <img
               src={image.src}
@@ -195,13 +194,13 @@ function ServiceCard({ service, image, overlay, rotation = 0, compact = false })
         </div>
 
         {/* Editorial Card Footer */}
-        <div className="relative z-10 px-4 pt-3.5 pb-4">
-          <h3 className="text-[1rem] leading-tight font-bold uppercase tracking-[0.04em] text-white xl:text-[1.1rem]">
+        <div className="relative z-10 shrink-0 px-3.5 pt-3 pb-3.5 xl:px-4 xl:pt-3.5 xl:pb-4">
+          <h3 className="text-[0.94rem] leading-tight font-bold uppercase tracking-[0.04em] text-white xl:text-[1.08rem]">
             {service.title}
           </h3>
 
           {/* Single-row icon metadata bar */}
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[10px] font-medium text-white/85">
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[9.5px] font-medium text-white/85 xl:text-[10px]">
             {service.meta.map((item, idx) => {
               const MetaIcon = item.icon;
               return (
@@ -223,26 +222,28 @@ function ServiceCard({ service, image, overlay, rotation = 0, compact = false })
           </div>
 
           {/* Hairline divider + split footer */}
-          <div className="mt-3 flex items-end justify-between gap-2 border-t border-white/20 pt-3">
+          <div className="mt-2.5 flex items-end justify-between gap-2 border-t border-white/20 pt-2.5 xl:mt-3 xl:pt-3">
             <div className="min-w-0">
-              <span className="block text-[9.5px] font-semibold uppercase tracking-[0.12em] text-white/65">
+              <span className="block text-[9px] font-semibold uppercase tracking-[0.12em] text-white/65 xl:text-[9.5px]">
                 {service.footerLabel}
               </span>
-              <p className="mt-0.5 truncate text-base font-extrabold tracking-tight text-white xl:text-lg">
+              <p className="mt-0.5 truncate text-sm font-extrabold tracking-tight text-white xl:text-lg">
                 {service.footerValue}
               </p>
             </div>
 
-            <Link
-              to={service.link}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-bold text-[#14181F] shadow-sm transition-colors duration-200 hover:bg-brand-panel hover:text-brand-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-panel focus-visible:ring-offset-2 focus-visible:ring-offset-[#4B5B2C]"
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              className="inline-flex shrink-0 cursor-not-allowed items-center gap-1 rounded-full bg-white/85 px-3 py-1.5 text-[10.5px] font-bold text-[#14181F] opacity-75 shadow-sm xl:px-3.5 xl:text-[11px]"
             >
               <span>{service.cta}</span>
               <ChevronRight
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                className="h-3.5 w-3.5"
                 aria-hidden="true"
               />
-            </Link>
+            </button>
           </div>
         </div>
       </div>
@@ -251,7 +252,7 @@ function ServiceCard({ service, image, overlay, rotation = 0, compact = false })
       {overlay?.src && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-9 z-20 select-none transition-transform duration-500 ease-out will-change-transform group-hover:-translate-y-1.5 group-hover:scale-[1.04] sm:-inset-11 lg:-inset-12"
+          className="pointer-events-none absolute -inset-7 z-20 select-none transition-transform duration-500 ease-out will-change-transform group-hover:-translate-y-1 group-hover:scale-[1.03] sm:-inset-8 lg:-inset-9"
         >
           <img
             src={overlay.src}
@@ -259,7 +260,7 @@ function ServiceCard({ service, image, overlay, rotation = 0, compact = false })
             width={720}
             height={960}
             decoding="async"
-            className={`h-full w-full scale-[1.12] object-contain ${overlayTransformClass}`}
+            className={`h-full w-full scale-[1.06] object-contain ${overlayTransformClass}`}
           />
         </div>
       )}
@@ -490,8 +491,9 @@ export default function ProgramsSection({
               maxDist = getScrollDistance();
               const pinHeight =
                 pin.offsetHeight ||
-                Math.min(920, Math.max(580, window.innerHeight - 94));
-              const scrollRunway = maxDist + window.innerHeight * 0.42;
+                Math.min(860, Math.max(480, window.innerHeight - 82));
+              const scrollRunway =
+                maxDist > 4 ? maxDist + window.innerHeight * 0.35 : 0;
               runway.style.height = `${Math.round(pinHeight + scrollRunway)}px`;
             };
 
@@ -565,15 +567,23 @@ export default function ProgramsSection({
 
             const st = ScrollTrigger.create({
               trigger: runway,
-              start: 'top 86px',
-              end: () => `bottom ${86 + pin.offsetHeight}px`,
+              start: 'top 78px',
+              end: () => `bottom ${78 + pin.offsetHeight}px`,
               invalidateOnRefresh: true,
               onUpdate: (self) => {
                 targetX = progressToTargetX(self.progress);
                 if (Math.abs(targetX - currentX) > 0.08) {
                   isSettled = false;
                 }
-                syncDesktopNavState(self.progress);
+                if (maxDist <= 4) {
+                  setNavState((prev) =>
+                    !prev.canPrev && !prev.canNext
+                      ? prev
+                      : { canPrev: false, canNext: false, activeIndex: 0 }
+                  );
+                } else {
+                  syncDesktopNavState(self.progress);
+                }
               },
               onRefreshInit: () => {
                 track.style.transform = 'translate3d(0px, 0, 0)';
@@ -585,7 +595,11 @@ export default function ProgramsSection({
                 currentX = targetX;
                 isSettled = true;
                 applyVisuals(currentX);
-                syncDesktopNavState(self.progress);
+                if (maxDist <= 4) {
+                  setNavState({ canPrev: false, canNext: false, activeIndex: 0 });
+                } else {
+                  syncDesktopNavState(self.progress);
+                }
               },
               onLeave: () => {
                 targetX = -maxDist;
@@ -764,16 +778,16 @@ export default function ProgramsSection({
       <div ref={runwayRef} className="relative hidden w-full lg:block">
         <div
           ref={pinRef}
-          className="sticky top-[86px] flex h-[calc(100svh-94px)] min-h-[580px] max-h-[920px] w-full items-center px-6 pt-1 pb-2"
+          className="sticky top-[78px] flex h-[calc(100svh-82px)] min-h-[480px] max-h-[860px] w-full items-center px-6 py-2.5 lg:py-3"
         >
           <div className="relative mx-2 flex h-full w-full flex-col justify-between overflow-hidden rounded-[2rem] border border-zinc-200/90 bg-[#F7F7F4] shadow-[0_14px_40px_rgba(20,24,31,0.05)]">
             <DottedWatermarkBackdrop watermarkSrc={watermark?.src} />
 
             {/* Compact Frosted "Our Services" Banner + Left/Right Controls */}
-            <div className="relative z-30 flex items-center justify-between gap-4 pt-6 pr-8 pb-1 pl-8 xl:pr-12 xl:pl-10">
+            <div className="relative z-30 mx-auto flex w-full max-w-[1680px] shrink-0 items-center justify-between gap-4 px-8 pt-4 pb-1 xl:px-10 xl:pt-5">
               <h2
                 id="our-services-heading"
-                className="relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-white/95 bg-gradient-to-b from-white/95 via-white/90 to-white/82 py-1 pr-3 pl-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-ink shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_6px_16px_-6px_rgba(20,24,31,0.12)] ring-1 ring-black/[0.05] backdrop-blur-md xl:py-1.5 xl:pr-3.5 xl:pl-2.5 xl:text-[11px]"
+                className="relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-white/95 bg-gradient-to-b from-white/96 via-white/92 to-white/86 py-1 pr-3 pl-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-ink shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_6px_16px_-6px_rgba(20,24,31,0.12)] ring-1 ring-black/[0.05] xl:py-1.5 xl:pr-3.5 xl:pl-2.5 xl:text-[11px]"
               >
                 <span
                   aria-hidden="true"
@@ -797,7 +811,7 @@ export default function ProgramsSection({
 
             <div
               ref={trackViewportRef}
-              className="services-hscroll-viewport relative z-10 flex w-full flex-1 items-center overflow-hidden py-2 motion-reduce:snap-x motion-reduce:overflow-x-auto"
+              className="services-hscroll-viewport relative z-10 flex min-h-0 w-full flex-1 items-center overflow-x-clip overflow-y-visible py-2 motion-reduce:snap-x motion-reduce:overflow-x-auto"
             >
               {/* Pure-alpha edge fades (zero Safari mask-image re-compositing overhead) */}
               <div
@@ -837,12 +851,12 @@ export default function ProgramsSection({
       </div>
 
       {/* Mobile / Tablet — Full-Width Swipeable Horizontal Snap Cards */}
-      <div className="px-3 py-4 sm:px-5 sm:py-6 lg:hidden">
-        <div className="relative mx-1 overflow-hidden rounded-[2rem] border border-zinc-200/90 bg-[#F7F7F4] pt-6 pb-7 shadow-[0_14px_40px_rgba(20,24,31,0.05)] sm:mx-2 sm:pt-7 sm:pb-8">
+      <div className="px-3 py-3 sm:px-5 sm:py-4 lg:hidden">
+        <div className="relative mx-1 overflow-hidden rounded-[2rem] border border-zinc-200/90 bg-[#F7F7F4] pt-5 pb-4 shadow-[0_14px_40px_rgba(20,24,31,0.05)] sm:mx-2 sm:pt-6 sm:pb-5">
           <DottedWatermarkBackdrop watermarkSrc={watermark?.src} />
 
-          <div className="relative z-30 mb-4 flex items-center justify-between gap-3 px-5 sm:px-7">
-            <h2 className="relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-white/95 bg-gradient-to-b from-white/95 via-white/90 to-white/82 py-1 pr-3 pl-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-ink shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_6px_16px_-6px_rgba(20,24,31,0.12)] ring-1 ring-black/[0.05] backdrop-blur-md">
+          <div className="relative z-30 mb-1 flex items-center justify-between gap-3 px-4 sm:px-7">
+            <h2 className="relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-white/95 bg-gradient-to-b from-white/96 via-white/92 to-white/86 py-1 pr-3 pl-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-ink shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_6px_16px_-6px_rgba(20,24,31,0.12)] ring-1 ring-black/[0.05]">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-x-2 top-0.5 h-1/2 rounded-full bg-gradient-to-b from-white/65 via-white/20 to-transparent"
@@ -866,12 +880,12 @@ export default function ProgramsSection({
           <div
             ref={mobileTrackRef}
             onScroll={syncMobileNavState}
-            className="services-hscroll-mobile relative z-10 flex snap-x snap-mandatory overflow-x-auto py-3 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="services-hscroll-mobile relative z-10 flex snap-x snap-mandatory overflow-x-auto py-9 scroll-smooth sm:py-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {services.map((service, index) => (
               <article
                 key={service.key}
-                className="group w-[min(74vw,285px)] shrink-0 snap-center sm:w-[min(58vw,305px)]"
+                className="group w-[min(74vw,282px)] shrink-0 snap-center sm:w-[min(56vw,302px)]"
               >
                 <ServiceCard
                   service={service}

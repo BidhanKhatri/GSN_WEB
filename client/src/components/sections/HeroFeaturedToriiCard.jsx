@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import gsap from 'gsap';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { siteMedia } from '../../config/siteMedia.js';
 import { FEATURED_PROGRAMS } from '../../data/featuredPrograms.js';
@@ -30,8 +28,6 @@ export default function HeroFeaturedToriiCard({
   prefersReducedMotion = false,
 }) {
   const containerRef = useRef(null);
-  const jellyCtaRef = useRef(null);
-  const rippleRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [resetTick, setResetTick] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -85,134 +81,6 @@ export default function HeroFeaturedToriiCard({
     [count]
   );
 
-  // Clean up any active jelly GSAP tweens on unmount
-  useEffect(() => {
-    const ctaEl = jellyCtaRef.current;
-    const rippleEl = rippleRef.current;
-    return () => {
-      if (ctaEl) gsap.killTweensOf(ctaEl);
-      if (rippleEl) gsap.killTweensOf(rippleEl);
-    };
-  }, []);
-
-  // Elastic liquid-glass jelly physics handlers (pure GPU transforms + CSS vars, zero re-renders)
-  const handleJellyEnter = useCallback(() => {
-    const el = jellyCtaRef.current;
-    if (!el || prefersReducedMotion) return;
-
-    gsap.killTweensOf(el);
-    gsap.fromTo(
-      el,
-      { scaleX: 1.055, scaleY: 0.945 },
-      {
-        scaleX: 1.02,
-        scaleY: 1.02,
-        y: -2,
-        duration: 0.72,
-        ease: 'elastic.out(1.15, 0.36)',
-        overwrite: 'auto',
-      }
-    );
-  }, [prefersReducedMotion]);
-
-  const handleJellyMove = useCallback(
-    (event) => {
-      const el = jellyCtaRef.current;
-      if (!el) return;
-
-      const rect = el.getBoundingClientRect();
-      const relX = event.clientX - rect.left;
-      const relY = event.clientY - rect.top;
-
-      // Update cursor-following liquid specular highlight without triggering React re-renders
-      el.style.setProperty('--gx', `${relX.toFixed(1)}px`);
-      el.style.setProperty('--gy', `${relY.toFixed(1)}px`);
-
-      if (prefersReducedMotion) return;
-
-      // Subtle fluid magnetic shift toward pointer
-      const normX = (relX / rect.width - 0.5) * 2;
-      const normY = (relY / rect.height - 0.5) * 2;
-      gsap.to(el, {
-        x: normX * 3.5,
-        y: -2 + normY * 2.5,
-        duration: 0.35,
-        ease: 'power2.out',
-        overwrite: 'auto',
-      });
-    },
-    [prefersReducedMotion]
-  );
-
-  const handleJellyDown = useCallback(
-    (event) => {
-      const el = jellyCtaRef.current;
-      const ripple = rippleRef.current;
-      if (!el || prefersReducedMotion) return;
-
-      gsap.killTweensOf(el);
-      gsap.to(el, {
-        scaleX: 1.075,
-        scaleY: 0.9,
-        y: 1.5,
-        duration: 0.13,
-        ease: 'power2.out',
-        overwrite: 'auto',
-      });
-
-      if (ripple) {
-        const rect = el.getBoundingClientRect();
-        const relX = event.clientX - rect.left;
-        const relY = event.clientY - rect.top;
-        gsap.killTweensOf(ripple);
-        gsap.fromTo(
-          ripple,
-          { x: relX, y: relY, scale: 0.15, opacity: 0.75 },
-          {
-            scale: 2.6,
-            opacity: 0,
-            duration: 0.55,
-            ease: 'power2.out',
-          }
-        );
-      }
-    },
-    [prefersReducedMotion]
-  );
-
-  const handleJellyUp = useCallback(() => {
-    const el = jellyCtaRef.current;
-    if (!el || prefersReducedMotion) return;
-
-    gsap.killTweensOf(el);
-    gsap.to(el, {
-      scaleX: 1.02,
-      scaleY: 1.02,
-      y: -2,
-      duration: 0.78,
-      ease: 'elastic.out(1.25, 0.32)',
-      overwrite: 'auto',
-    });
-  }, [prefersReducedMotion]);
-
-  const handleJellyLeave = useCallback(() => {
-    const el = jellyCtaRef.current;
-    if (!el) return;
-
-    if (prefersReducedMotion) return;
-
-    gsap.killTweensOf(el);
-    gsap.to(el, {
-      scaleX: 1,
-      scaleY: 1,
-      x: 0,
-      y: 0,
-      duration: 0.85,
-      ease: 'elastic.out(1.1, 0.38)',
-      overwrite: 'auto',
-    });
-  }, [prefersReducedMotion]);
-
   if (!activeProgram) return null;
 
   return (
@@ -234,11 +102,10 @@ export default function HeroFeaturedToriiCard({
           Negative vertical margin trims the 12.8% top/bottom transparent padding of the PNG.
         */}
         <div className="group relative -mt-11 -mb-12 aspect-[3/4] w-full">
-          {/* Clickable Torii Portal Link to active service detail page */}
-          <Link
-            to={activeProgram.to}
-            aria-label={`View ${activeProgram.title} details`}
-            className="block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink focus-visible:ring-offset-2 focus-visible:ring-offset-brand-panel"
+          {/* Torii Portal Showcase (demo redirect disabled; prev/next & dots still cycle slides) */}
+          <div
+            aria-label={activeProgram.title}
+            className="block h-full w-full"
           >
             {/* LAYER 1 (z-10): Clipped Inner Portal Image Slider */}
             <div
@@ -269,7 +136,7 @@ export default function HeroFeaturedToriiCard({
                             : 'opacity-0'
                           : 'transition-[opacity,transform] duration-600 ease-out ' +
                             (isActive
-                              ? 'z-10 scale-100 opacity-100 will-change-[opacity,transform] group-hover:scale-[1.05]'
+                              ? 'z-10 scale-100 opacity-100 will-change-[opacity,transform]'
                               : 'z-0 scale-[1.04] opacity-0')
                       }`}
                     />
@@ -301,7 +168,7 @@ export default function HeroFeaturedToriiCard({
                 className="pointer-events-none relative z-20 h-full w-full object-contain drop-shadow-[0_10px_14px_rgba(20,24,31,0.18)] select-none"
               />
             )}
-          </Link>
+          </div>
 
           {/* Compact Liquid-Glass Prev / Next Slider Arrows perched outside the Torii pillars */}
           {count > 1 && (
@@ -326,18 +193,13 @@ export default function HeroFeaturedToriiCard({
           )}
         </div>
 
-        {/* Compact Dynamic Liquid-Glass Jelly Pill — Safari-friendly single glass pass + elastic hover/click physics */}
-        <Link
-          ref={jellyCtaRef}
-          to={activeProgram.to}
-          aria-label={`${activeProgram.title} — View details`}
-          onMouseEnter={handleJellyEnter}
-          onMouseMove={handleJellyMove}
-          onMouseLeave={handleJellyLeave}
-          onMouseDown={handleJellyDown}
-          onMouseUp={handleJellyUp}
-          style={{ '--gx': '50%', '--gy': '0%' }}
-          className="group/cta relative z-30 inline-flex min-w-[186px] max-w-[236px] items-center justify-center overflow-hidden rounded-full border border-white/80 bg-white/56 py-2 px-10 text-center text-brand-ink shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.92),inset_0_-2px_5px_rgba(20,24,31,0.08),0_10px_20px_-6px_rgba(20,24,31,0.18)] backdrop-blur-sm transition-[background-color,border-color,box-shadow] duration-200 will-change-transform [backface-visibility:hidden] hover:border-white/95 hover:bg-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink focus-visible:ring-offset-2 focus-visible:ring-offset-brand-panel"
+        {/* Compact Dynamic Liquid-Glass Pill (disabled for demo preview) */}
+        <button
+          type="button"
+          disabled
+          aria-disabled="true"
+          aria-label={activeProgram.title}
+          className="relative z-30 inline-flex min-w-[186px] max-w-[236px] cursor-not-allowed items-center justify-center overflow-hidden rounded-full border border-white/80 bg-white/56 py-2 px-10 text-center text-brand-ink opacity-85 shadow-[inset_0_1.5px_1.5px_rgba(255,255,255,0.92),inset_0_-2px_5px_rgba(20,24,31,0.08),0_10px_20px_-6px_rgba(20,24,31,0.18)] backdrop-blur-sm"
         >
           {/* Convex Liquid Glass Top Specular Sheen */}
           <span
@@ -345,31 +207,14 @@ export default function HeroFeaturedToriiCard({
             className="pointer-events-none absolute inset-x-2 top-0.5 h-1/2 rounded-full bg-gradient-to-b from-white/55 via-white/15 to-transparent"
           />
 
-          {/* Interactive Cursor-Tracking Liquid Refraction Glow */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/cta:opacity-100"
-            style={{
-              background:
-                'radial-gradient(95px circle at var(--gx) var(--gy), rgba(255,255,255,0.75), rgba(255,255,255,0.2) 45%, transparent 72%)',
-            }}
-          />
-
-          {/* Tactile Click Liquid Ripple Wave */}
-          <span
-            ref={rippleRef}
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/70 opacity-0"
-          />
-
           <span className="relative z-10 truncate text-center text-xs font-bold tracking-tight text-brand-ink">
             {activeProgram.shortLabel || activeProgram.title}
           </span>
 
-          <span className="absolute top-1/2 right-1.5 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/85 bg-white/80 text-brand-ink shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_8px_rgba(20,24,31,0.12)] transition-all duration-200 group-hover/cta:scale-110 group-hover/cta:border-brand-ink group-hover/cta:bg-brand-ink group-hover/cta:text-brand-panel">
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
+          <span className="absolute top-1/2 right-1.5 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-white/85 bg-white/80 text-brand-ink shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_3px_8px_rgba(20,24,31,0.12)]">
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
-        </Link>
+        </button>
 
         {/* Minimal 5-Dot Slide Selector */}
         {count > 1 && (

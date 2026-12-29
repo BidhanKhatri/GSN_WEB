@@ -320,9 +320,9 @@
 
 /* Our Services GSAP Pinned Horizontal Scroll Section */
 .services-hscroll-section {
-  --services-hscroll-gap: clamp(3.25rem, 6vw, 6rem);
-  --services-hscroll-gap-y: clamp(1rem, 1.8vh, 1.5rem);
-  --services-hscroll-edge: clamp(1.75rem, 3.5vw, 3.5rem);
+  --services-hscroll-gap: clamp(3rem, 5vw, 5.5rem);
+  --services-hscroll-gap-y: clamp(0.75rem, 1.5svh, 1.35rem);
+  --services-hscroll-edge: clamp(1.75rem, 3.2vw, 3.25rem);
   --services-hscroll-end: clamp(2rem, 3vw, 2.75rem);
 }
 

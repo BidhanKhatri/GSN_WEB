@@ -1,5 +1,4 @@
 import { Suspense, lazy, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -211,14 +210,14 @@ function AboutUsSectionContent({
       id="about-us"
       ref={sectionRef}
       aria-labelledby="about-us-heading"
-      className={`w-full bg-brand-surface px-3 py-6 sm:px-5 sm:py-8 lg:px-6 lg:py-10 ${hideNativeCursor ? 'md:cursor-none [&_*]:md:cursor-none' : ''
+      className={`scroll-mt-[76px] w-full bg-brand-surface px-3 py-3 sm:px-5 sm:py-4 lg:scroll-mt-[84px] lg:px-6 lg:py-4 ${hideNativeCursor ? 'md:cursor-none [&_*]:md:cursor-none' : ''
         }`}
     >
       {/* Scoped custom cursor overlay (portal to body, activates strictly on #about-us) */}
       <AboutSectionCursor />
 
       {/* Full-width edge-aligned dotted editorial canvas matching HeroSection width */}
-      <div className="relative mx-1 overflow-hidden rounded-[2rem] border border-zinc-200/90 bg-[#F7F7F4] shadow-[0_14px_40px_rgba(20,24,31,0.05)] sm:mx-2">
+      <div className="relative mx-1 flex flex-col overflow-hidden rounded-[2rem] border border-zinc-200/90 bg-[#F7F7F4] shadow-[0_14px_40px_rgba(20,24,31,0.05)] sm:mx-2 lg:min-h-[clamp(500px,calc(100svh-112px),760px)] lg:justify-between">
         {/* Rich architectural dotted grid (zero GPU blur, Safari 120fps safe) */}
         <div
           aria-hidden="true"
@@ -278,8 +277,8 @@ function AboutUsSectionContent({
         </svg>
 
         {/* Top Header Bar: About Global Study Network */}
-        <div className="about-copy-reveal relative z-30 flex flex-wrap items-center justify-between gap-3 px-5 pt-6 sm:px-8 sm:pt-7 lg:px-8 lg:pt-7 xl:px-10">
-          <span className="relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-white/95 bg-gradient-to-b from-white/95 via-white/90 to-white/82 py-1 pr-3 pl-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-ink shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_6px_16px_-6px_rgba(20,24,31,0.12)] ring-1 ring-black/[0.05] backdrop-blur-md xl:py-1.5 xl:pr-3.5 xl:pl-2.5 xl:text-[11px]">
+        <div className="about-copy-reveal relative z-30 mx-auto flex w-full max-w-[1680px] flex-wrap items-center justify-between gap-3 px-4 pt-5 sm:px-7 sm:pt-6 lg:px-8 lg:pt-4 xl:px-10 xl:pt-5">
+          <span className="relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-white/95 bg-gradient-to-b from-white/96 via-white/92 to-white/86 py-1 pr-3 pl-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-ink shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_6px_16px_-6px_rgba(20,24,31,0.12)] ring-1 ring-black/[0.05] xl:py-1.5 xl:pr-3.5 xl:pl-2.5 xl:text-[11px]">
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-2 top-0.5 h-1/2 rounded-full bg-gradient-to-b from-white/65 via-white/20 to-transparent"
@@ -296,16 +295,16 @@ function AboutUsSectionContent({
         </div>
 
         {/* Main responsive grid: Left 3D VRM Avatar Highlight + Copy (5 cols) | Right Photo-Thread Pinboard (7 cols) */}
-        <div className="relative z-10 grid grid-cols-1 items-center gap-8 px-5 pt-4 pb-8 sm:px-8 sm:pt-5 sm:pb-10 lg:grid-cols-12 lg:gap-7 lg:pt-3 lg:pr-3 lg:pb-9 lg:pl-8 xl:gap-9 xl:pt-3 xl:pr-4 xl:pb-10 xl:pl-10">
+        <div className="relative z-10 mx-auto grid w-full max-w-[1680px] flex-1 grid-cols-1 items-center gap-6 px-4 pt-3 pb-6 sm:gap-7 sm:px-7 sm:pt-4 sm:pb-8 lg:grid-cols-12 lg:gap-6 lg:px-8 lg:py-3 xl:gap-9 xl:px-10 xl:py-4">
           {/* ==============================================================
               LEFT COLUMN (5 cols): Left-Aligned Copy & CTAs + Centered 3D VRM Highlight
              ============================================================== */}
-          <div className="flex flex-col items-start text-left lg:col-span-5">
+          <div className="flex min-w-0 flex-col items-start text-left lg:col-span-5">
             <div className="w-full">
-              {/* Single-Line Left-Aligned Headline with Custom Japan Artwork + Text Fallback */}
+              {/* Fluid Left-Aligned Headline with Custom Japan Artwork + Text Fallback */}
               <h2
                 id="about-us-heading"
-                className="about-copy-reveal flex items-center gap-2 text-lg font-semibold leading-[1.15] tracking-[0.015em] whitespace-nowrap text-brand-ink sm:text-xl lg:text-[1.35rem] xl:text-[1.52rem]"
+                className="about-copy-reveal flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[clamp(1.05rem,4.4vw,1.32rem)] font-semibold leading-[1.16] tracking-[0.015em] text-brand-ink sm:flex-nowrap sm:gap-2 sm:text-xl lg:text-[clamp(1.18rem,1.45vw,1.52rem)]"
               >
                 <span>Your Bridge from Nepal to</span>
                 {media?.japanTextArt?.src && !japanArtFailed ? (
@@ -316,7 +315,7 @@ function AboutUsSectionContent({
                     height={142}
                     decoding="async"
                     onError={() => setJapanArtFailed(true)}
-                    className="-my-[0.25em] inline-block h-[1.85em] w-auto translate-y-[0.04em] object-contain align-middle select-none"
+                    className="-my-[0.25em] inline-block h-[1.8em] w-auto shrink-0 translate-y-[0.04em] object-contain align-middle select-none"
                   />
                 ) : (
                   <span>Japan</span>
@@ -324,62 +323,61 @@ function AboutUsSectionContent({
               </h2>
 
               {/* Short, Punchy Left-Aligned Consultancy Description */}
-              <p className="about-copy-reveal mt-2 max-w-md text-xs font-semibold leading-[1.55] text-brand-ink/80 sm:text-[13px]">
+              <p className="about-copy-reveal mt-1.5 max-w-md text-xs font-semibold leading-[1.52] text-brand-ink/80 sm:mt-2 sm:text-[13px]">
                 Kathmandu-based Japan study consultancy guiding Nepali students
                 through JLPT classes, admissions, and COE/visa support.
               </p>
             </div>
 
-            {/* Larger Centered Frameless 3D VRM Upper-Body Highlight */}
+            {/* Viewport-Aware Centered Frameless 3D VRM Upper-Body Highlight */}
             <div className="about-copy-reveal relative mx-auto my-1 flex w-full items-center justify-center">
               <div className="relative z-10 w-full">
                 <Suspense
                   fallback={
-                    <div className="flex h-[400px] w-full items-center justify-center bg-transparent sm:h-[440px] lg:h-[480px]">
+                    <div className="flex h-[clamp(240px,38svh,340px)] w-full items-center justify-center bg-transparent sm:h-[clamp(280px,42svh,390px)] lg:h-[clamp(210px,calc(100svh-330px),440px)] xl:h-[clamp(240px,calc(100svh-335px),465px)]">
                       <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#007A42]/20 border-t-[#007A42]" />
                     </div>
                   }
                 >
                   <AboutCharacterCanvas
                     modelUrl={modelUrl}
-                    heightClass="h-[400px] sm:h-[440px] lg:h-[480px]"
+                    heightClass="h-[clamp(240px,38svh,340px)] sm:h-[clamp(280px,42svh,390px)] lg:h-[clamp(210px,calc(100svh-330px),440px)] xl:h-[clamp(240px,calc(100svh-335px),465px)]"
                   />
                 </Suspense>
               </div>
             </div>
 
             {/* Action Buttons (left-aligned, keyboard accessible, magnetized brackets) */}
-            <div className="about-copy-reveal flex flex-wrap items-center justify-start gap-3 pt-1">
+            <div className="about-copy-reveal flex flex-wrap items-center justify-start gap-2.5 pt-1 sm:gap-3">
               <a
                 href="#our-services"
                 data-cursor="Visit Our Services"
                 data-cursor-variant="emerald"
                 data-cursor-magnet="true"
-                className="inline-flex items-center gap-2 rounded-xl bg-brand-panel px-5 py-3 text-xs font-bold text-brand-ink shadow-xs transition-colors duration-200 hover:bg-brand-panel-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink focus-visible:ring-offset-2 sm:text-sm"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-xl bg-brand-panel px-4 py-2.5 text-xs font-bold text-brand-ink shadow-xs transition-colors duration-200 hover:bg-brand-panel-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink focus-visible:ring-offset-2 sm:px-5 sm:text-sm xl:py-3"
               >
                 <span>Visit Our Services</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 shrink-0" />
               </a>
 
-              <Link
-                to="/study-in-japan"
-                data-cursor="Different Intake"
-                data-cursor-variant="royal"
-                data-cursor-magnet="true"
-                className="inline-flex items-center gap-2 rounded-xl border border-brand-ink/20 bg-brand-white px-5 py-3 text-xs font-bold text-brand-ink transition-colors duration-200 hover:border-brand-ink hover:bg-brand-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink focus-visible:ring-offset-2 sm:text-sm"
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                className="inline-flex min-h-[42px] cursor-not-allowed items-center gap-2 rounded-xl border border-brand-ink/20 bg-brand-white px-4 py-2.5 text-xs font-bold text-brand-ink opacity-65 sm:px-5 sm:text-sm xl:py-3"
               >
                 <span>Explore Different Intake</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
+              </button>
             </div>
           </div>
 
           {/* ==============================================================
               RIGHT COLUMN (7 cols): Pinned Polaroid Photo-Thread Scrapbook
-              Docked to the very right side, synchronized to 680x720 grid
+              Viewport-scaled so the 680x720 board never clips top or bottom
              ============================================================== */}
-          <div className="flex justify-center lg:col-span-7 lg:justify-end">
-            <div className="about-pinboard relative mx-auto aspect-[680/720] w-full max-w-[570px] select-none lg:mx-0 lg:ml-auto xl:max-w-[605px]">
+          <div className="flex min-w-0 justify-center lg:col-span-7 lg:justify-end">
+            <div className="about-pinboard relative mx-auto aspect-[680/720] w-full max-w-[390px] select-none sm:max-w-[470px] md:max-w-[520px] lg:mx-0 lg:ml-auto lg:max-w-[min(560px,calc((100svh-196px)*0.94))] xl:max-w-[min(605px,calc((100svh-204px)*0.94))]">
               {/* LAYER 1: Hand-drawn ink doodles & double-ring oval behind Polaroids */}
               <svg
                 aria-hidden="true"
@@ -541,15 +539,13 @@ function AboutUsSectionContent({
                 </span>
               </div>
 
-              {/* LAYER 2: 5 Well-Spaced Clickable Polaroid Photo Cards */}
+              {/* LAYER 2: 5 Well-Spaced Polaroid Photo Cards (redirect disabled for demo preview) */}
               {polaroidCards.map((card) => (
-                <Link
+                <div
                   key={card.id}
-                  to={card.to}
                   data-cursor={card.cursorLabel}
                   data-cursor-variant="accent"
-                  aria-label={`Explore ${card.title}`}
-                  className={`about-polaroid-card group absolute z-20 block bg-brand-white p-[4px] pb-[18px] shadow-[0_12px_26px_rgba(20,24,31,0.14)] ring-1 ring-black/6 transition-transform duration-300 ease-out hover:z-30 hover:scale-[1.04] hover:shadow-[0_18px_34px_rgba(20,24,31,0.2)] focus-visible:z-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink focus-visible:ring-offset-2 sm:p-[6px] sm:pb-[24px] ${card.positionClass}`}
+                  className={`about-polaroid-card group absolute z-20 block cursor-default bg-brand-white p-[4px] pb-[18px] shadow-[0_12px_26px_rgba(20,24,31,0.14)] ring-1 ring-black/6 transition-transform duration-300 ease-out hover:z-30 hover:scale-[1.04] hover:shadow-[0_18px_34px_rgba(20,24,31,0.2)] sm:p-[6px] sm:pb-[24px] ${card.positionClass}`}
                 >
                   <div className="aspect-[3/4] w-full overflow-hidden bg-zinc-100">
                     {card.src && (
@@ -567,7 +563,7 @@ function AboutUsSectionContent({
                   <p className="mt-1.5 truncate text-center text-[8px] font-bold tracking-[-0.01em] text-brand-ink sm:mt-2 sm:text-[10.5px]">
                     {card.title}
                   </p>
-                </Link>
+                </div>
               ))}
 
               {/* LAYER 3: Taut Connecting Thread OVER Card Corners */}

@@ -55,7 +55,7 @@ function TextBlurVeil({ className = '' }) {
   return (
     <span
       aria-hidden="true"
-      className={`pointer-events-none absolute -inset-x-4 -inset-y-2.5 -z-10 rounded-3xl bg-white/88 backdrop-blur-[5px] [mask-image:radial-gradient(ellipse_88%_86%_at_50%_50%,#000_64%,transparent_100%)] ${className}`}
+      className={`pointer-events-none absolute -inset-x-4 -inset-y-2.5 -z-10 rounded-3xl bg-[radial-gradient(ellipse_90%_88%_at_50%_50%,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.86)_56%,transparent_100%)] ${className}`}
     />
   );
 }
@@ -73,77 +73,156 @@ export default function WhyChooseUsSection({ media = siteMedia.whyUs }) {
     () => {
       const mm = gsap.matchMedia();
 
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // 1. Top decorative edge wave + section header badge
-        gsap.fromTo(
-          '.why-header-reveal',
-          { y: 20, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            stagger: 0.08,
-            ease: 'power2.inOut',
-            overwrite: 'auto',
-            force3D: true,
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 90%',
-              end: 'bottom 8%',
-              toggleActions: 'play reverse play reverse',
-              invalidateOnRefresh: true,
-              refreshPriority: -1,
-            },
-          }
-        );
+      // Desktop (lg+): scroll-scrubbed sequential bottom-up fade-in & reverse fade-out
+      // matching "Four-Step Admissions Process" (PathToJapanSection)
+      mm.add(
+        '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
+        () => {
+          // 1. Top decorative edge wave + section header badge
+          gsap.fromTo(
+            '.why-header-reveal',
+            { y: 20, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.65,
+              stagger: 0.08,
+              ease: 'power2.out',
+              force3D: true,
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: 'top 88%',
+                toggleActions: 'play none none reverse',
+                invalidateOnRefresh: true,
+                refreshPriority: -1,
+              },
+            }
+          );
 
-        // 2. Top 3-column Bento band — smooth ease-in-out on both scroll down & scroll up
-        gsap.fromTo(
-          '.why-top-card',
-          { y: 32, opacity: 0, scale: 0.985 },
-          {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.85,
-            stagger: 0.09,
-            ease: 'power2.inOut',
-            overwrite: 'auto',
-            force3D: true,
-            scrollTrigger: {
-              trigger: '.why-top-band',
-              start: 'top 88%',
-              end: 'bottom 10%',
-              toggleActions: 'play reverse play reverse',
-              invalidateOnRefresh: true,
-              refreshPriority: -1,
-            },
-          }
-        );
+          // 2. Top Bento band — scrubbed sequential bottom-to-slot fade-in / reverse fade-out
+          const topCards = gsap.utils.toArray('.why-top-card');
+          if (topCards.length > 0) {
+            const topTl = gsap.timeline({
+              scrollTrigger: {
+                trigger: '.why-top-band',
+                start: 'top 88%',
+                end: 'center 52%',
+                scrub: 0.75,
+                invalidateOnRefresh: true,
+                refreshPriority: -1,
+              },
+            });
 
-        // 3. Bottom 2-card Bento band — independent smooth ease-in-out on scroll down & up
-        gsap.fromTo(
-          '.why-bottom-card',
-          { y: 28, opacity: 0, scale: 0.985 },
-          {
-            y: 0,
-            opacity: 1,
-            scale: 1,
-            duration: 0.8,
-            stagger: 0.1,
-            ease: 'power2.inOut',
-            overwrite: 'auto',
-            force3D: true,
-            scrollTrigger: {
-              trigger: '.why-bottom-band',
-              start: 'top 92%',
-              end: 'bottom 8%',
-              toggleActions: 'play reverse play reverse',
-              invalidateOnRefresh: true,
-              refreshPriority: -1,
-            },
+            topCards.forEach((cardEl, index) => {
+              topTl.fromTo(
+                cardEl,
+                {
+                  y: 120,
+                  scale: 0.96,
+                  opacity: 0,
+                },
+                {
+                  y: 0,
+                  scale: 1,
+                  opacity: 1,
+                  duration: 0.42,
+                  ease: 'power3.out',
+                  force3D: true,
+                },
+                index * 0.16
+              );
+            });
           }
-        );
+
+          // 3. Bottom Bento band — scrubbed sequential fade-in / reverse fade-out
+          const bottomCards = gsap.utils.toArray('.why-bottom-card');
+          if (bottomCards.length > 0) {
+            const bottomTl = gsap.timeline({
+              scrollTrigger: {
+                trigger: '.why-bottom-band',
+                start: 'top 95%',
+                end: 'bottom 76%',
+                scrub: 0.75,
+                invalidateOnRefresh: true,
+                refreshPriority: -1,
+              },
+            });
+
+            bottomCards.forEach((cardEl, index) => {
+              bottomTl.fromTo(
+                cardEl,
+                {
+                  y: 90,
+                  scale: 0.96,
+                  opacity: 0,
+                },
+                {
+                  y: 0,
+                  scale: 1,
+                  opacity: 1,
+                  duration: 0.45,
+                  ease: 'power3.out',
+                  force3D: true,
+                },
+                index * 0.18
+              );
+            });
+          }
+        }
+      );
+
+      // Mobile & Tablet (< lg): smooth per-card scroll-scrubbed fade-in & reverse fade-out
+      mm.add(
+        '(max-width: 1023px) and (prefers-reduced-motion: no-preference)',
+        () => {
+          gsap.fromTo(
+            '.why-header-reveal',
+            { y: 18, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              stagger: 0.08,
+              ease: 'power2.out',
+              force3D: true,
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: 'top 90%',
+                toggleActions: 'play none none reverse',
+                invalidateOnRefresh: true,
+              },
+            }
+          );
+
+          const mobileCards = gsap.utils.toArray('.why-top-card, .why-bottom-card');
+          mobileCards.forEach((cardEl) => {
+            gsap.fromTo(
+              cardEl,
+              { y: 72, scale: 0.96, opacity: 0 },
+              {
+                y: 0,
+                scale: 1,
+                opacity: 1,
+                ease: 'power3.out',
+                force3D: true,
+                scrollTrigger: {
+                  trigger: cardEl,
+                  start: 'top 92%',
+                  end: 'top 62%',
+                  scrub: 0.65,
+                  invalidateOnRefresh: true,
+                },
+              }
+            );
+          });
+        }
+      );
+
+      // Reduced motion: render all elements statically with zero scrub/transform motion
+      mm.add('(prefers-reduced-motion: reduce)', () => {
+        gsap.set('.why-header-reveal, .why-top-card, .why-bottom-card', {
+          clearProps: 'transform,opacity',
+        });
       });
 
       return () => mm.revert();
@@ -158,7 +237,7 @@ export default function WhyChooseUsSection({ media = siteMedia.whyUs }) {
       id="why-choose-gsn"
       ref={sectionRef}
       aria-labelledby="why-choose-gsn-heading"
-      className="relative w-full overflow-hidden bg-brand-surface px-3 pt-8 pb-3 sm:px-5 sm:pt-12 sm:pb-4 lg:px-6 lg:pt-14 lg:pb-4"
+      className="relative flex w-full scroll-mt-[78px] flex-col justify-center overflow-hidden bg-brand-surface px-3 py-6 sm:px-5 sm:py-7 lg:min-h-[clamp(600px,calc(100svh-82px),840px)] lg:px-6 lg:py-7 xl:py-8"
     >
       {/* Full-bleed top decorative edge backdrop layered at the very back of the section */}
       {media?.topBackdrop?.src && (
@@ -173,17 +252,17 @@ export default function WhyChooseUsSection({ media = siteMedia.whyUs }) {
             height={1080}
             loading="lazy"
             decoding="async"
-            className="min-h-[210px] w-full origin-top scale-y-[0.56] object-cover object-top sm:min-h-[260px] lg:min-h-0 lg:h-auto"
+            className="min-h-[210px] w-full origin-top scale-y-[0.56] object-cover object-top sm:min-h-[260px] lg:h-auto lg:min-h-0"
           />
         </div>
       )}
 
-      <div className="relative z-10 mx-1 sm:mx-2">
+      <div className="relative z-10 mx-auto w-full max-w-[1680px] px-1 py-2 sm:px-2 sm:py-2.5">
         {/* Compact Frosted Section Badge (matched to Four-Step Admissions Process) */}
-        <div className="why-header-reveal mb-3 flex items-center justify-between gap-4 sm:mb-4">
+        <div className="why-header-reveal mb-4 flex items-center justify-between gap-4 sm:mb-5 lg:mb-4">
           <h2
             id="why-choose-gsn-heading"
-            className="relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-white/95 bg-gradient-to-b from-white/95 via-white/90 to-white/82 py-1 pr-3 pl-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-ink shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_6px_16px_-6px_rgba(20,24,31,0.12)] ring-1 ring-black/[0.05] backdrop-blur-md xl:py-1.5 xl:pr-3.5 xl:pl-2.5 xl:text-[11px]"
+            className="relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-white/95 bg-gradient-to-b from-white/96 via-white/92 to-white/86 py-1 pr-3 pl-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-ink shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_6px_16px_-6px_rgba(20,24,31,0.12)] ring-1 ring-black/[0.05] xl:py-1.5 xl:pr-3.5 xl:pl-2.5 xl:text-[11px]"
           >
             <span
               aria-hidden="true"
@@ -201,13 +280,13 @@ export default function WhyChooseUsSection({ media = siteMedia.whyUs }) {
         </div>
 
         {/* ================================================================
-            TOP BAND: 3 EQUAL-WIDTH MODERN BENTO COLUMNS
+            TOP BAND: 3 EQUAL-WIDTH MODERN BENTO COLUMNS (2-col on tablet, viewport-fitted on lg+)
            ================================================================ */}
-        <div className="why-top-band grid grid-cols-1 gap-4 lg:grid-cols-3 lg:items-stretch">
+        <div className="why-top-band grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:items-stretch">
           {/* --------------------------------------------------------------
               TILE 1 (TOP-LEFT): Direct Counseling — Live iPhone Chat Mockup
              -------------------------------------------------------------- */}
-          <article className="why-top-card group relative flex min-h-[430px] flex-col items-center justify-between overflow-hidden rounded-[1.5rem] border border-white/95 bg-gradient-to-b from-white/98 via-white/96 to-white/93 pt-6 ring-1 ring-black/[0.06] shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_-3px_10px_rgba(20,24,31,0.04),0_16px_38px_-14px_rgba(20,24,31,0.1)] backdrop-blur-md transition-[border-color] duration-300 ease-out lg:h-[468px]">
+          <article className="why-top-card group relative flex h-[410px] flex-col items-center justify-between overflow-hidden rounded-[1.5rem] border border-white/95 bg-gradient-to-b from-white/98 via-white/96 to-white/93 pt-5 ring-1 ring-black/[0.06] shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_-3px_10px_rgba(20,24,31,0.04),0_16px_38px_-14px_rgba(20,24,31,0.1)] transition-[border-color] duration-300 ease-out [contain:layout_paint] will-change-transform sm:h-[430px] lg:h-[clamp(385px,calc(100svh-335px),490px)] lg:pt-4 xl:h-[clamp(410px,calc(100svh-335px),505px)] xl:pt-5">
             <GlassCardSheen />
             {/* Architectural Dotted Background Layer */}
             <div
@@ -216,7 +295,7 @@ export default function WhyChooseUsSection({ media = siteMedia.whyUs }) {
             />
 
             {/* Top live status header */}
-            <div className="relative z-10 flex items-center gap-2 rounded-full border border-white/95 bg-white/92 px-3.5 py-1 text-sm font-semibold tracking-[-0.01em] text-brand-ink shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_4px_12px_-4px_rgba(20,24,31,0.08)] backdrop-blur-md">
+            <div className="relative z-10 flex shrink-0 items-center gap-2 rounded-full border border-white/95 bg-white/96 px-3.5 py-1 text-xs font-semibold tracking-[-0.01em] text-brand-ink shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_4px_12px_-4px_rgba(20,24,31,0.08)] sm:text-sm">
               <TextBlurVeil className="-inset-x-5 -inset-y-3" />
               <span>Direct Counseling</span>
               <span className="relative flex h-2.5 w-2.5">
@@ -226,7 +305,7 @@ export default function WhyChooseUsSection({ media = siteMedia.whyUs }) {
             </div>
 
             {/* Cropped iPhone 16 Pro Chat Frame */}
-            <div className="relative z-10 mt-5 w-[258px] flex-1 rounded-t-[2.4rem] border-[7px] border-b-0 border-[#14181F] bg-white px-3.5 pt-2.5 shadow-[0_-10px_36px_rgba(20,24,31,0.12)] transition-transform duration-500 ease-out group-hover:-translate-y-1 sm:w-[274px]">
+            <div className="relative z-10 mt-3.5 min-h-0 w-[min(258px,88%)] flex-1 overflow-hidden rounded-t-[2.25rem] border-[7px] border-b-0 border-[#14181F] bg-white px-3.5 pt-2.5 shadow-[0_-10px_36px_rgba(20,24,31,0.12)] transition-transform duration-500 ease-out group-hover:-translate-y-1 sm:w-[270px] xl:mt-4 xl:rounded-t-[2.4rem]">
               {/* Status Bar + Dynamic Island */}
               <div className="flex items-center justify-between px-2 pt-0.5">
                 <span className="text-[10px] font-bold tracking-tight text-brand-ink">
@@ -273,21 +352,35 @@ export default function WhyChooseUsSection({ media = siteMedia.whyUs }) {
               TILE 2 (TOP-CENTER): Guided Nepal-to-Japan Roadmap — Luminous
               Bottom GSN Lime Border Frame + 3D Architectural Pathway Model
              -------------------------------------------------------------- */}
-          <article className="why-top-card group relative flex min-h-[430px] overflow-hidden rounded-[1.5rem] border border-white/95 bg-[radial-gradient(ellipse_125%_64%_at_50%_108%,#C7D936_0%,#8AA134_32%,#E4EEA3_56%,#FFFFFF_80%)] p-[9px] ring-1 ring-black/[0.06] shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.98),0_16px_38px_-14px_rgba(20,24,31,0.12)] transition-[border-color] duration-300 ease-out sm:p-[11px] lg:h-[468px]">
+          <article className="why-top-card group relative flex min-h-[410px] overflow-hidden rounded-[1.5rem] border border-white/95 bg-[radial-gradient(ellipse_125%_64%_at_50%_108%,#C7D936_0%,#8AA134_32%,#E4EEA3_56%,#FFFFFF_80%)] p-[9px] ring-1 ring-black/[0.06] shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.98),0_16px_38px_-14px_rgba(20,24,31,0.12)] transition-[border-color] duration-300 ease-out sm:min-h-[430px] sm:p-[11px] lg:h-[clamp(385px,calc(100svh-335px),490px)] lg:min-h-0 xl:h-[clamp(410px,calc(100svh-335px),505px)]">
             <div className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-[1.1rem] border border-zinc-200/65 bg-white">
-              {/* Top-left editorial copy */}
-              <div className="relative z-10 px-6 pt-6 sm:px-7 sm:pt-7">
-                <h3 className="text-xl font-semibold tracking-[-0.025em] text-brand-ink sm:text-[1.35rem]">
-                  Guided Nepal-to-Japan Roadmap
-                </h3>
-                <p className="mt-2 max-w-[32ch] text-xs leading-[1.6] text-brand-ink/75 sm:text-[13.5px]">
-                  Honest school matching, eligibility checks, and step-by-step
-                  counseling tailored for Nepali students and parents.
-                </p>
+              {/* Architectural Dotted Background Layer (matches Direct Counseling & Complete Documentation) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(rgba(20,24,31,0.14)_1.3px,transparent_1.3px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_92%_90%_at_50%_50%,#000_68%,rgba(0,0,0,0.35)_100%)]"
+              />
+
+              {/* Top-left editorial copy with soft blurred backdrop over dots */}
+              <div className="relative z-10 shrink-0 px-5 pt-5 sm:px-6 sm:pt-6 lg:px-6 lg:pt-5 xl:px-7 xl:pt-6">
+                <div className="relative inline-block max-w-full">
+                  <TextBlurVeil className="-inset-x-4 -inset-y-2.5" />
+                  <h3 className="text-lg font-semibold tracking-[-0.025em] text-brand-ink sm:text-[1.28rem] xl:text-[1.35rem]">
+                    Guided Nepal-to-Japan Roadmap
+                  </h3>
+                  <p className="mt-1.5 max-w-[32ch] text-xs leading-[1.55] text-brand-ink/75 sm:text-[13px] xl:text-[13.5px]">
+                    Honest school matching, eligibility checks, and step-by-step
+                    counseling tailored for Nepali students and parents.
+                  </p>
+                </div>
               </div>
 
               {/* Centered Interactive 3D Isometric Nepal-to-Japan Pathway Model */}
-              <div className="relative z-10 -mt-1 flex flex-1 items-center justify-center overflow-hidden px-1">
+              <div className="relative z-10 flex min-h-0 flex-1 items-center justify-center overflow-hidden px-1">
+                {/* Soft radial white stage strictly behind the 3D artwork so dots stay crisp around edges */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-4 rounded-full bg-[radial-gradient(ellipse_62%_58%_at_50%_48%,rgba(255,255,255,0.96)_0%,rgba(255,255,255,0.86)_48%,transparent_78%)]"
+                />
                 <WhyPathway3DVisual modelImage={media?.pathwayModel3d} />
               </div>
             </div>
@@ -296,9 +389,9 @@ export default function WhyChooseUsSection({ media = siteMedia.whyUs }) {
           {/* --------------------------------------------------------------
               TILE 3 (TOP-RIGHT COLUMN): 2 Stacked Cards (Compact + Tall)
              -------------------------------------------------------------- */}
-          <div className="flex flex-col gap-4 lg:h-[468px]">
+          <div className="flex flex-col gap-3.5 md:col-span-2 md:grid md:grid-cols-2 md:gap-4 lg:col-span-1 lg:flex lg:h-[clamp(385px,calc(100svh-335px),490px)] lg:flex-col lg:gap-3.5 xl:h-[clamp(410px,calc(100svh-335px),505px)] xl:gap-4">
             {/* TILE 3A — Upper Compact Card: "Complete Documentation" */}
-            <article className="why-top-card group relative flex min-h-[132px] flex-col justify-between overflow-hidden rounded-[1.5rem] border border-white/95 bg-gradient-to-b from-white/98 via-white/96 to-white/93 px-5 py-4 ring-1 ring-black/[0.06] shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_-3px_10px_rgba(20,24,31,0.04),0_16px_38px_-14px_rgba(20,24,31,0.1)] backdrop-blur-md transition-[border-color] duration-300 ease-out sm:px-6">
+            <article className="why-top-card group relative flex min-h-[126px] shrink-0 flex-col justify-between overflow-hidden rounded-[1.5rem] border border-white/95 bg-gradient-to-b from-white/98 via-white/96 to-white/93 px-5 py-3.5 ring-1 ring-black/[0.06] shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_-3px_10px_rgba(20,24,31,0.04),0_16px_38px_-14px_rgba(20,24,31,0.1)] transition-[border-color] duration-300 ease-out [contain:layout_paint] will-change-transform sm:px-6 xl:py-4">
               <GlassCardSheen />
               {/* Architectural Dotted Background Layer (matches Direct Counseling & Distinctive Guidance) */}
               <div
@@ -398,7 +491,7 @@ export default function WhyChooseUsSection({ media = siteMedia.whyUs }) {
             </article>
 
             {/* TILE 3B — Lower Medium-Tall Card: "Support Until Departure" (Our Services Olive Card Theme) */}
-            <article className="why-top-card group relative flex flex-1 flex-col justify-between overflow-hidden rounded-[1.5rem] border border-white/15 bg-gradient-to-br from-[#556633] via-[#4B5B2C] to-[#3F4E24] p-5 ring-1 ring-black/[0.08] shadow-[0_18px_40px_-14px_rgba(32,40,18,0.24)] transition-[border-color] duration-300 ease-out sm:p-6">
+            <article className="why-top-card group relative flex min-h-0 flex-1 flex-col justify-between overflow-hidden rounded-[1.5rem] border border-white/15 bg-gradient-to-br from-[#556633] via-[#4B5B2C] to-[#3F4E24] p-4 ring-1 ring-black/[0.08] shadow-[0_18px_40px_-14px_rgba(32,40,18,0.24)] transition-[border-color] duration-300 ease-out sm:p-5 xl:p-5.5">
               {/* Subtle organic sheen blobs matching Our Services cards */}
               <div
                 aria-hidden="true"
@@ -411,7 +504,7 @@ export default function WhyChooseUsSection({ media = siteMedia.whyUs }) {
 
               {/* Top Departure Scene: Departing Student with Suitcase + Real Airplane Taking Off */}
               {media?.supportDeparture?.src && (
-                <div className="relative z-10 h-[150px] w-full overflow-hidden rounded-2xl bg-black/15 shadow-md ring-1 ring-white/20 sm:h-[164px]">
+                <div className="relative z-10 h-[154px] w-full overflow-hidden rounded-2xl bg-black/15 shadow-md ring-1 ring-white/20 sm:h-[168px] lg:h-auto lg:min-h-[104px] lg:max-h-[188px] lg:flex-1">
                   <img
                     src={media.supportDeparture.src}
                     alt={media.supportDeparture.alt || 'Nepali student departing with suitcase as airplane takes off'}
@@ -429,11 +522,11 @@ export default function WhyChooseUsSection({ media = siteMedia.whyUs }) {
               )}
 
               {/* Bottom concise editorial copy in crisp white matching Our Services cards */}
-              <div className="relative z-10 mt-4">
-                <h3 className="text-xl font-semibold tracking-[-0.025em] text-white sm:text-[1.35rem]">
+              <div className="relative z-10 mt-3 shrink-0 xl:mt-3.5">
+                <h3 className="text-lg font-semibold tracking-[-0.025em] text-white sm:text-[1.22rem] xl:text-[1.32rem]">
                   Support Until Departure
                 </h3>
-                <p className="mt-1.5 max-w-[32ch] text-xs leading-[1.6] text-white/85 sm:text-[13.5px]">
+                <p className="mt-1 max-w-[32ch] text-xs leading-[1.52] text-white/85 xl:text-[13px]">
                   Guided visa stamping, pre-departure briefing, and boarding
                   support until takeoff.
                 </p>
@@ -445,9 +538,9 @@ export default function WhyChooseUsSection({ media = siteMedia.whyUs }) {
         {/* ================================================================
             BOTTOM BAND: 2 UNEQUAL-WIDTH HORIZONTAL CARDS
            ================================================================ */}
-        <div className="why-bottom-band mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="why-bottom-band mt-3.5 grid grid-cols-1 gap-4 md:grid-cols-12 lg:mt-4">
           {/* TILE 4 (BOTTOM-LEFT, 4 cols): Clean Split Card — Left Olive Copy | Right White 3D Study Cap */}
-          <article className="why-bottom-card group relative flex items-stretch overflow-hidden rounded-[1.5rem] border border-white/90 bg-white ring-1 ring-black/[0.06] shadow-[0_16px_38px_-14px_rgba(20,24,31,0.12)] transition-[border-color] duration-300 ease-out lg:col-span-4">
+          <article className="why-bottom-card group relative flex items-stretch overflow-hidden rounded-[1.5rem] border border-white/90 bg-white ring-1 ring-black/[0.06] shadow-[0_16px_38px_-14px_rgba(20,24,31,0.12)] transition-[border-color] duration-300 ease-out md:col-span-5 lg:col-span-4">
             {/* Left Olive Section: Crisp White Copy Only */}
             <div className="relative flex min-w-0 flex-1 flex-col justify-center overflow-hidden bg-gradient-to-br from-[#556633] via-[#4B5B2C] to-[#3F4E24] px-5 py-5 sm:px-6">
               <div
@@ -483,7 +576,7 @@ export default function WhyChooseUsSection({ media = siteMedia.whyUs }) {
           </article>
 
           {/* TILE 5 (BOTTOM-RIGHT, 8 cols): Student Trust + Looping Japan City Strip */}
-          <article className="why-bottom-card group relative flex flex-col justify-between gap-5 overflow-hidden rounded-[1.5rem] border border-white/95 bg-gradient-to-b from-white/98 via-white/96 to-white/93 px-6 py-5 ring-1 ring-black/[0.06] shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_-3px_10px_rgba(20,24,31,0.04),0_16px_38px_-14px_rgba(20,24,31,0.1)] backdrop-blur-md transition-[border-color] duration-300 ease-out sm:flex-row sm:items-center sm:px-7 lg:col-span-8">
+          <article className="why-bottom-card group relative flex flex-col justify-between gap-4 overflow-hidden rounded-[1.5rem] border border-white/95 bg-gradient-to-b from-white/98 via-white/96 to-white/93 px-5 py-4.5 ring-1 ring-black/[0.06] shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_-3px_10px_rgba(20,24,31,0.04),0_16px_38px_-14px_rgba(20,24,31,0.1)] transition-[border-color] duration-300 ease-out [contain:layout_paint] will-change-transform sm:flex-row sm:items-center sm:px-6 sm:py-5 md:col-span-7 lg:col-span-8 lg:px-7">
             <GlassCardSheen />
             {/* Architectural Dotted Background Layer (matches all other cards) */}
             <div

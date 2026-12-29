@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import DestinationCityIcon from './DestinationCityIcon.jsx';
@@ -19,21 +18,19 @@ const DESTINATIONS = [
 
 function DestinationWordmark({ item, isDuplicate = false }) {
   return (
-    <Link
-      to={`/appointments?city=${encodeURIComponent(item.city)}`}
-      tabIndex={isDuplicate ? -1 : 0}
+    <span
       aria-hidden={isDuplicate || undefined}
       data-cursor={`Study in ${item.city}`}
-      className="group inline-flex shrink-0 items-center gap-2.5 text-brand-ink/90 transition-all duration-200 hover:-translate-y-0.5 hover:text-brand-ink focus-visible:rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink focus-visible:ring-offset-4 focus-visible:ring-offset-brand-panel"
+      className="inline-flex shrink-0 cursor-default items-center gap-2.5 text-brand-ink/90 select-none"
     >
       <DestinationCityIcon
         city={item.city}
-        className="h-6 w-6 shrink-0 text-brand-ink/90 transition-transform duration-200 group-hover:scale-110 group-hover:text-brand-ink sm:h-7 sm:w-7"
+        className="h-6 w-6 shrink-0 text-brand-ink/90 sm:h-7 sm:w-7"
       />
       <span className={`text-xl leading-none sm:text-2xl ${item.weight}`}>
         {item.city}
       </span>
-    </Link>
+    </span>
   );
 }
 
@@ -151,7 +148,7 @@ export default function DestinationsMarqueeSection() {
       ref={sectionRef}
       data-inview="true"
       aria-label="Japan study destinations"
-      className="gsn-destinations-marquee relative w-full py-3 sm:py-4"
+      className="gsn-destinations-marquee relative w-full py-3 sm:py-4 lg:py-4"
     >
       {/* Overflowing Left Soft Surface Fade (pure alpha composite — zero Safari backdrop-filter thrash) */}
       <div

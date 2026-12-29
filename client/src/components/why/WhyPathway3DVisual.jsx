@@ -83,10 +83,10 @@ export default function WhyPathway3DVisual({
       ref={stageRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative flex h-[264px] w-full flex-col items-center justify-between pt-1 pb-4 sm:h-[280px]"
+      className="relative flex h-full min-h-[215px] w-full flex-col items-center justify-between pt-1 pb-3.5"
     >
       {/* Interactive 3D Isometric Nepal -> Japan Study Pathway Model */}
-      <div className="relative flex w-full flex-1 items-center justify-center overflow-hidden px-1">
+      <div className="relative flex min-h-0 w-full flex-1 items-center justify-center overflow-hidden px-1">
         <div
           ref={tiltRef}
           className="relative flex h-full w-full items-center justify-center transition-transform duration-300 ease-out will-change-transform"
@@ -102,7 +102,7 @@ export default function WhyPathway3DVisual({
               height={720}
               loading="lazy"
               decoding="async"
-              className="why-island-float pointer-events-none relative z-10 h-full max-h-[234px] w-full object-contain mix-blend-multiply select-none sm:max-h-[252px]"
+              className="why-island-float pointer-events-none relative z-10 h-full max-h-[236px] w-full object-contain mix-blend-multiply select-none xl:max-h-[260px]"
             />
           )}
 

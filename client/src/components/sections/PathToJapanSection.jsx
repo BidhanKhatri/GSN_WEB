@@ -315,10 +315,10 @@ export default function PathToJapanSection() {
       id="path-to-japan"
       ref={sectionRef}
       aria-labelledby="path-to-japan-heading"
-      className="relative w-full overflow-x-clip bg-brand-surface px-3 pt-1 pb-6 sm:px-5 sm:pt-1.5 sm:pb-8 lg:px-6 lg:pt-1 lg:pb-10"
+      className="relative w-full overflow-x-clip bg-brand-surface px-3 pt-3 pb-6 sm:px-5 sm:pt-4 sm:pb-8 lg:px-6 lg:pt-4 lg:pb-8"
     >
       {/* Full-width outer stage matching Our Services left & right margins (px-3/5/6 + mx-1/2) */}
-      <div className="relative z-10 mx-1 overflow-hidden rounded-[2rem] border border-zinc-200/90 bg-[#F7F7F4] pt-5 pb-6 shadow-[0_14px_40px_rgba(20,24,31,0.05)] sm:mx-2 sm:pt-6 sm:pb-7 lg:pt-6 lg:pb-8">
+      <div className="relative z-10 mx-1 overflow-hidden rounded-[2rem] border border-zinc-200/90 bg-[#F7F7F4] pt-6 pb-6 shadow-[0_14px_40px_rgba(20,24,31,0.05)] sm:mx-2 sm:pt-7 sm:pb-7 lg:pt-7 lg:pb-8">
         {/* Subtle architectural dotted grid & ambient washes matching Our Services */}
         <div
           aria-hidden="true"
@@ -375,7 +375,7 @@ export default function PathToJapanSection() {
         <div className="relative z-20 flex flex-col gap-5 px-5 sm:px-7 lg:flex-row lg:items-end lg:justify-between lg:px-8 xl:px-10">
           <div className="max-w-2xl">
             {/* Compact Frosted Section Eyebrow Badge */}
-            <div className="path-header-item mb-3 inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-white/95 bg-gradient-to-b from-white/95 via-white/90 to-white/82 py-1 pr-3 pl-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-ink shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_6px_16px_-6px_rgba(20,24,31,0.12)] ring-1 ring-black/[0.05] backdrop-blur-md xl:py-1.5 xl:pr-3.5 xl:pl-2.5 xl:text-[11px]">
+            <div className="path-header-item mb-3 inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-white/95 bg-gradient-to-b from-white/96 via-white/92 to-white/86 py-1 pr-3 pl-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-ink shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_6px_16px_-6px_rgba(20,24,31,0.12)] ring-1 ring-black/[0.05] xl:py-1.5 xl:pr-3.5 xl:pl-2.5 xl:text-[11px]">
               <ServiceLottieIcon
                 src="/lottie/path-japan-icon.lottie"
                 label="Your Path to Japan in Four"

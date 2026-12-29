@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import {
   BookOpen,
@@ -211,14 +210,13 @@ export default function HeroArchBadges({
       </svg>
 
       {/* 5 GPU-promoted liquid-glass floating badges gliding cleanly along the ∩ curve */}
-      {badges.map(({ id, icon: Icon, line1, line2, to }, index) => (
-        <Link
+      {badges.map(({ id, icon: Icon, line1, line2 }, index) => (
+        <div
           key={id || line1}
-          to={to || '/'}
           ref={(el) => {
             itemRefs.current[index] = el;
           }}
-          className="absolute top-0 left-0 flex w-[64px] flex-col items-center gap-0.5 overflow-hidden rounded-lg border border-white/90 bg-gradient-to-b from-white/86 via-white/72 to-white/62 px-1 py-0.5 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_5px_12px_-4px_rgba(20,24,31,0.14)] transition-colors duration-200 hover:border-white hover:from-white/95 hover:to-white/82 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ink [backface-visibility:hidden] [contain:layout_style_paint] will-change-[transform,opacity]"
+          className="absolute top-0 left-0 flex w-[64px] cursor-default flex-col items-center gap-0.5 overflow-hidden rounded-lg border border-white/90 bg-gradient-to-b from-white/86 via-white/72 to-white/62 px-1 py-0.5 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.98),0_5px_12px_-4px_rgba(20,24,31,0.14)] [backface-visibility:hidden] [contain:layout_style_paint] will-change-[transform,opacity]"
         >
           {/* Convex Liquid Glass Top Specular Sheen (zero-cost CSS gradient, no Safari backdrop-filter thrash) */}
           <span
@@ -234,7 +232,7 @@ export default function HeroArchBadges({
             <br />
             {line2}
           </span>
-        </Link>
+        </div>
       ))}
     </div>
   );
