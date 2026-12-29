@@ -1,7 +1,9 @@
 import { Helmet } from 'react-helmet-async';
 
 const SITE_NAME = 'Global Study Network Pvt. Ltd.';
-const DEFAULT_SITE_URL = 'https://globalstudynetwork.edu.np';
+const DEFAULT_SITE_URL =
+  (import.meta.env.VITE_SITE_URL || '').trim().replace(/\/+$/, '') ||
+  'https://globalstudynetwork.edu.np';
 const DEFAULT_DESCRIPTION =
   'Global Study Network Pvt. Ltd. in Putalisadak-28, Adwait Marg, Kathmandu, Nepal — trusted Study in Japan consultancy for July & October 2027 intakes and JLPT N5 language classes.';
 
@@ -10,6 +12,8 @@ export const ORGANIZATION_JSON_LD = {
   '@type': 'EducationalOrganization',
   name: 'Global Study Network Pvt. Ltd.',
   url: DEFAULT_SITE_URL,
+  email: 'info@globalstudynetwork.edu.np',
+  telephone: '+977-9744462547',
   description: DEFAULT_DESCRIPTION,
   address: {
     '@type': 'PostalAddress',

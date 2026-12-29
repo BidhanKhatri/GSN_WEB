@@ -1,6 +1,15 @@
 import { useState } from 'react';
-import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
-import { createInquiry } from '../services/api.js';
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Send,
+} from 'lucide-react';
+import SeoHead from '../components/SeoHead.jsx';
+import { createInquiry, EXTERNAL_CONTACT } from '../services/api.js';
 
 const initialFormState = {
   name: '',
@@ -30,6 +39,7 @@ export default function Contact() {
         type: 'success',
         message:
           response.message || 'Your inquiry has been submitted. We will contact you soon.',
+        demo: Boolean(response.demo),
       });
       setFormData(initialFormState);
     } catch (error) {
@@ -42,6 +52,11 @@ export default function Contact() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <SeoHead
+        title="Contact Global Study Network Kathmandu"
+        description="Contact Global Study Network Pvt. Ltd. at Putalisadak-28, Adwait Marg, Kathmandu, Nepal for Study in Japan (July & October 2027) and JLPT N5 counseling."
+        canonical="/contact"
+      />
       <div className="grid gap-10 lg:grid-cols-5">
         {/* Office Info */}
         <div className="lg:col-span-2">
@@ -70,15 +85,59 @@ export default function Contact() {
               <Phone className="mt-0.5 h-5 w-5 shrink-0 text-brand-primary" />
               <div>
                 <p className="font-semibold text-brand-primary">Counseling Desk</p>
-                <p className="text-brand-muted">Sunday &ndash; Friday, 7:00 AM &ndash; 5:00 PM</p>
+                <p className="text-brand-muted">
+                  <a
+                    href="tel:+9779744462547"
+                    className="font-medium text-brand-ink hover:text-brand-accent-text"
+                  >
+                    +977 974-4462547
+                  </a>{' '}
+                  &bull; Sun &ndash; Fri, 7:00 AM &ndash; 5:00 PM
+                </p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <Mail className="mt-0.5 h-5 w-5 shrink-0 text-brand-primary" />
               <div>
                 <p className="font-semibold text-brand-primary">Admissions Support</p>
-                <p className="text-brand-muted">info@globalstudynetwork.edu.np</p>
+                <p className="text-brand-muted">
+                  <a
+                    href={`mailto:${EXTERNAL_CONTACT.primaryEmail}`}
+                    className="hover:text-brand-ink"
+                  >
+                    {EXTERNAL_CONTACT.primaryEmail}
+                  </a>
+                </p>
+                <p className="text-xs text-brand-muted">
+                  <a
+                    href={`mailto:${EXTERNAL_CONTACT.secondaryEmail}`}
+                    className="hover:text-brand-ink"
+                  >
+                    {EXTERNAL_CONTACT.secondaryEmail}
+                  </a>
+                </p>
               </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-4">
+              <a
+                href={EXTERNAL_CONTACT.googleFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-brand-panel px-3.5 py-2 text-xs font-bold text-brand-ink transition-colors hover:bg-brand-panel-hover"
+              >
+                <span>Google Counseling Form</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={EXTERNAL_CONTACT.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-brand-white px-3.5 py-2 text-xs font-semibold text-brand-ink transition-colors hover:border-brand-ink"
+              >
+                <MessageCircle className="h-3.5 w-3.5 text-[#007A42]" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
             </div>
           </div>
         </div>
@@ -93,7 +152,31 @@ export default function Contact() {
           {status.type === 'success' && (
             <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
-              <span>{status.message}</span>
+              <div>
+                <p>{status.message}</p>
+                {status.demo && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <a
+                      href={EXTERNAL_CONTACT.googleFormUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800"
+                    >
+                      <span>Open Google Form</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                    <a
+                      href={EXTERNAL_CONTACT.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 rounded-lg border border-emerald-700/30 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-900 hover:bg-emerald-100"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>WhatsApp {EXTERNAL_CONTACT.whatsappDisplay}</span>
+                    </a>
+                  </div>
+                )}
+              </div>
             </div>
           )}
 

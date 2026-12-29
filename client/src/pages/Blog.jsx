@@ -4,7 +4,7 @@ import { format } from 'date-fns';
 import { ArrowRight, BookOpen, Calendar } from 'lucide-react';
 import SeoHead from '../components/SeoHead.jsx';
 import { starterGuides } from '../data/starterGuides.js';
-import { getPosts } from '../services/api.js';
+import { getPosts, IS_DEMO_MODE } from '../services/api.js';
 
 const CATEGORIES = ['All', 'Study in Japan', 'JLPT N5', 'Visa & COE', 'Student Life'];
 
@@ -97,13 +97,9 @@ export default function Blog() {
           })}
         </div>
 
-        {usingFallback && !loading && (
+        {usingFallback && !loading && !IS_DEMO_MODE && (
           <p className="mt-4 text-xs text-brand-muted">
-            Showing starter guides. Publish new articles via{' '}
-            <code className="rounded bg-slate-200/70 px-1.5 py-0.5 text-brand-ink">
-              POST /api/posts
-            </code>{' '}
-            to manage live database content.
+            Showing curated Study in Japan starter guides from our Kathmandu counselors.
           </p>
         )}
 

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -62,7 +62,30 @@ export default function Footer() {
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-panel" />
             <span>Putalisadak-28, Adwait Marg, Kathmandu, Nepal</span>
           </p>
-          <p className="mt-2 text-xs text-zinc-400">
+          <p className="mt-2 flex items-center gap-2 text-sm text-zinc-300">
+            <Phone className="h-4 w-4 shrink-0 text-brand-panel" />
+            <a href="tel:+9779744462547" className="hover:text-brand-panel">
+              +977 974-4462547
+            </a>
+          </p>
+          <div className="mt-2 flex items-start gap-2 text-sm text-zinc-300">
+            <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-panel" />
+            <div className="flex flex-col gap-0.5">
+              <a
+                href="mailto:info@globalstudynetwork.edu.np"
+                className="hover:text-brand-panel"
+              >
+                info@globalstudynetwork.edu.np
+              </a>
+              <a
+                href="mailto:globalstudy005@gmail.com"
+                className="text-xs text-zinc-400 hover:text-brand-panel"
+              >
+                globalstudy005@gmail.com
+              </a>
+            </div>
+          </div>
+          <p className="mt-2.5 text-xs text-zinc-400">
             Open Sunday &ndash; Friday &bull; 7:00 AM &ndash; 5:00 PM
           </p>
         </div>

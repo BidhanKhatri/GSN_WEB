@@ -4,14 +4,16 @@ import { DayPicker } from '@daypicker/react';
 import '@daypicker/react/style.css';
 import { addDays, format, isBefore, isSaturday, startOfToday } from 'date-fns';
 import {
+  ArrowUpRight,
   CalendarDays,
   CheckCircle2,
   Clock,
   MapPin,
+  MessageCircle,
   ShieldCheck,
 } from 'lucide-react';
 import SeoHead from '../components/SeoHead.jsx';
-import { createAppointment } from '../services/api.js';
+import { createAppointment, EXTERNAL_CONTACT } from '../services/api.js';
 
 const TIME_SLOTS = [
   '09:30 AM - 10:15 AM',
@@ -85,6 +87,7 @@ export default function Appointments() {
         type: 'success',
         message: response.message || 'Your counseling appointment has been booked.',
         booking: response.data,
+        demo: Boolean(response.demo),
       });
 
       setFormData((prev) => ({
@@ -179,6 +182,27 @@ export default function Appointments() {
                   </span>
                 </li>
               </ul>
+
+              <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-200 pt-4">
+                <a
+                  href={EXTERNAL_CONTACT.googleFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-brand-panel px-3.5 py-2 text-xs font-bold text-brand-ink transition-colors hover:bg-brand-panel-hover"
+                >
+                  <span>Google Counseling Form</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={EXTERNAL_CONTACT.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-brand-surface px-3.5 py-2 text-xs font-semibold text-brand-ink transition-colors hover:border-brand-ink"
+                >
+                  <MessageCircle className="h-3.5 w-3.5 text-[#007A42]" aria-hidden="true" />
+                  <span>WhatsApp {EXTERNAL_CONTACT.whatsappDisplay}</span>
+                </a>
+              </div>
             </div>
           </div>
 
@@ -204,6 +228,28 @@ export default function Appointments() {
                         ({status.booking.timeSlot}) &bull; Target:{' '}
                         <strong>{status.booking.intakeTarget}</strong>
                       </p>
+                    )}
+                    {status.demo && (
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <a
+                          href={EXTERNAL_CONTACT.googleFormUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800"
+                        >
+                          <span>Confirm via Google Form</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                        <a
+                          href={EXTERNAL_CONTACT.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 rounded-lg border border-emerald-700/30 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-900 hover:bg-emerald-100"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>WhatsApp {EXTERNAL_CONTACT.whatsappDisplay}</span>
+                        </a>
+                      </div>
                     )}
                   </div>
                 </div>
