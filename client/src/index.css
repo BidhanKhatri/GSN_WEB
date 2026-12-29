@@ -39,6 +39,348 @@
   }
 }
 
+/* Pure CSS keyframe fallback for the Japan destinations infinite marquee */
+@keyframes gsn-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gsn-marquee-css-fallback {
+  animation: gsn-marquee-rtl 36s linear infinite;
+}
+
+.gsn-marquee-css-fallback:hover,
+.gsn-marquee-css-fallback:focus-within,
+.gsn-marquee-css-fallback[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.why-avatar-slider {
+  animation: gsn-marquee-rtl 16s linear infinite;
+  will-change: transform;
+}
+
+.why-avatar-slider:hover,
+.group:hover .why-avatar-slider {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gsn-marquee-css-fallback,
+  .why-avatar-slider {
+    animation: none;
+  }
+
+  .gsn-city-anim,
+  .gsn-bridge-flow,
+  .gsn-bridge-flow-rev,
+  .why-float-3d,
+  .why-island-float,
+  .why-island-shadow {
+    animation: none !important;
+  }
+}
+
+/* Gentle 3D Study Object Float (GPU transform only) */
+@keyframes why-float-3d {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+  }
+
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(2deg);
+  }
+}
+
+.why-float-3d {
+  animation: why-float-3d 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Smooth Up & Down Levitation for Guided Nepal-to-Japan 3D Diorama */
+@keyframes why-island-float {
+  0%,
+  100% {
+    transform: translate3d(0, 2px, 0) scale(1.06);
+  }
+
+  50% {
+    transform: translate3d(0, -8px, 0) scale(1.06);
+  }
+}
+
+@keyframes why-island-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.72;
+  }
+
+  50% {
+    transform: scaleX(0.9);
+    opacity: 0.42;
+  }
+}
+
+.why-island-float {
+  animation: why-island-float 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.why-island-shadow {
+  animation: why-island-shadow 4.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Nepal <-> Japan Guidance Connection Lines */
+@keyframes gsn-bridge-dash {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+@keyframes gsn-bridge-dash-rev {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: 22;
+  }
+}
+
+.gsn-bridge-flow {
+  animation: gsn-bridge-dash 1.8s linear infinite;
+}
+
+.gsn-bridge-flow-rev {
+  animation: gsn-bridge-dash-rev 2.4s linear infinite;
+}
+
+/* Destination Marquee Animated City Icons (GPU transform/opacity only) */
+.gsn-city-anim {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes gsn-city-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gsn-city-beacon {
+
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(1px) scale(0.86);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-1.2px) scale(1.06);
+  }
+}
+
+@keyframes gsn-city-petal-drift {
+  0% {
+    opacity: 0.45;
+    transform: translate(-1px, -1.5px) rotate(-14deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(1.8px, 2.2px) rotate(18deg);
+  }
+
+  100% {
+    opacity: 0.45;
+    transform: translate(-1px, -1.5px) rotate(-14deg);
+  }
+}
+
+@keyframes gsn-city-twinkle {
+
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.82) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.14) rotate(22deg);
+  }
+}
+
+@keyframes gsn-city-wave-x {
+
+  0%,
+  100% {
+    transform: translateX(-1.6px);
+  }
+
+  50% {
+    transform: translateX(1.6px);
+  }
+}
+
+@keyframes gsn-city-snow-fall {
+  0% {
+    opacity: 0.2;
+    transform: translateY(-2px) scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(1.8px) scale(1.05);
+  }
+
+  100% {
+    opacity: 0.2;
+    transform: translateY(4px) scale(0.8);
+  }
+}
+
+@keyframes gsn-city-rock {
+
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+.gsn-city-spin-slow {
+  animation: gsn-city-spin 8.5s linear infinite;
+}
+
+.gsn-city-spin-slower {
+  animation: gsn-city-spin 11s linear infinite;
+}
+
+.gsn-city-beacon-inner {
+  animation: gsn-city-beacon 1.9s ease-in-out infinite;
+}
+
+.gsn-city-beacon-outer {
+  animation: gsn-city-beacon 1.9s ease-in-out 0.35s infinite;
+}
+
+.gsn-city-petal-drift {
+  animation: gsn-city-petal-drift 3.2s ease-in-out infinite;
+}
+
+.gsn-city-twinkle {
+  animation: gsn-city-twinkle 2.4s ease-in-out infinite;
+}
+
+.gsn-city-twinkle-delay {
+  animation: gsn-city-twinkle 2.4s ease-in-out 1.1s infinite;
+}
+
+.gsn-city-wave-x {
+  animation: gsn-city-wave-x 2.8s ease-in-out infinite;
+}
+
+.gsn-city-wave-x-rev {
+  animation: gsn-city-wave-x 2.8s ease-in-out 1.4s infinite;
+}
+
+.gsn-city-snow-fall {
+  animation: gsn-city-snow-fall 2.8s ease-in-out infinite;
+}
+
+.gsn-city-snow-fall-delay {
+  animation: gsn-city-snow-fall 2.8s ease-in-out 1.3s infinite;
+}
+
+.gsn-city-rock {
+  transform-origin: 50% 25%;
+  animation: gsn-city-rock 3s ease-in-out infinite;
+}
+
+/* Our Services GSAP Pinned Horizontal Scroll Section */
+.services-hscroll-section {
+  --services-hscroll-gap: clamp(3.25rem, 6vw, 6rem);
+  --services-hscroll-gap-y: clamp(1rem, 1.8vh, 1.5rem);
+  --services-hscroll-edge: clamp(1.75rem, 3.5vw, 3.5rem);
+  --services-hscroll-end: clamp(2rem, 3vw, 2.75rem);
+}
+
+.services-hscroll-viewport {
+  -webkit-mask-image: linear-gradient(to right,
+      transparent 0%,
+      #000 2%,
+      #000 98%,
+      transparent 100%);
+  mask-image: linear-gradient(to right,
+      transparent 0%,
+      #000 2%,
+      #000 98%,
+      transparent 100%);
+  contain: layout style;
+}
+
+.services-hscroll-track {
+  gap: 0;
+  padding-left: var(--services-hscroll-edge);
+  padding-right: var(--services-hscroll-end);
+  align-items: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.services-hscroll-card {
+  box-sizing: content-box;
+  padding-inline: calc(var(--services-hscroll-gap) / 2);
+  padding-block: var(--services-hscroll-gap-y);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.services-hscroll-card:last-child {
+  padding-right: 0;
+}
+
+.services-hscroll-mobile {
+  gap: var(--services-hscroll-gap);
+  padding-inline: clamp(1rem, 5vw, 2rem);
+  scroll-padding-inline: clamp(1rem, 5vw, 2rem);
+  -webkit-overflow-scrolling: touch;
+}
+
+.services-hscroll-highlight {
+  background: linear-gradient(135deg, #c7d936 0%, #b5c726 100%);
+  box-shadow: 0 10px 24px -6px rgba(92, 104, 10, 0.38);
+}
+
+.services-hscroll-blob {
+  background: radial-gradient(circle at 30% 30%,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0) 70%);
+}
+
 /* Brand styling for @daypicker/react */
 .gsn-daypicker .rdp-root {
   --rdp-accent-color: #14181f;

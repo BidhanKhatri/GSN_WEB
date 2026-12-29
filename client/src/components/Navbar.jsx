@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   BookOpen,
-  CalendarDays,
   FileText,
   GraduationCap,
   Home,
@@ -59,58 +58,8 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
-  const [showTopBar, setShowTopBar] = useState(true);
   const searchBoxRef = useRef(null);
-  const lastScrollYRef = useRef(0);
-  const showTopBarRef = useRef(true);
   const navigate = useNavigate();
-
-  // Show top contact utility bar at top of page & when scrolling up; hide smoothly when scrolling down
-  useEffect(() => {
-    if (typeof window === 'undefined') return undefined;
-
-    lastScrollYRef.current = window.scrollY;
-    let rafId = 0;
-
-    const setVisible = (next) => {
-      if (showTopBarRef.current !== next) {
-        showTopBarRef.current = next;
-        setShowTopBar(next);
-      }
-    };
-
-    const handleScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        const currentY = Math.max(0, window.scrollY);
-        const delta = currentY - lastScrollYRef.current;
-
-        if (currentY <= 12) {
-          setVisible(true);
-          lastScrollYRef.current = currentY;
-          return;
-        }
-
-        // Ignore tiny trackpad jitter (< 10px) to prevent flicker in Safari momentum scroll
-        if (Math.abs(delta) < 10) return;
-
-        if (delta > 0 && currentY > 48) {
-          setVisible(false);
-        } else if (delta < 0) {
-          setVisible(true);
-        }
-
-        lastScrollYRef.current = currentY;
-      });
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
 
   // Close search popover on outside click or Escape key
   useEffect(() => {
@@ -145,118 +94,104 @@ export default function Navbar() {
     }`;
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-zinc-200/75 bg-brand-surface/98 [transform:translateZ(0)]">
-      {/* Scroll-Aware Top Contact Utility Bar (Visible at top & on scroll-up; collapses cleanly on scroll-down) */}
-      <div
-        aria-hidden={!showTopBar}
-        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
-          showTopBar ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-        }`}
-      >
-        <div className="overflow-hidden">
-          <div className="border-b border-zinc-200/80 bg-brand-white text-brand-ink">
-            <div className="flex w-full items-stretch justify-between">
-              {/* Left White Strip: Email, Address & Phone Numbers */}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-1 py-2 pr-4 pl-4 text-xs sm:pl-6 lg:gap-x-7 lg:pl-10">
-                <a
-                  href="mailto:info@globalstudynetwork.edu.np"
-                  tabIndex={showTopBar ? 0 : -1}
-                  className="inline-flex items-center gap-2 font-normal text-brand-ink transition-colors hover:text-brand-accent-text"
-                >
-                  <Mail className="h-3.5 w-3.5 shrink-0 fill-brand-ink text-brand-white" />
-                  <span>info@globalstudynetwork.edu.np</span>
-                </a>
+    <>
+      {/* Top Contact Utility Bar (sits cleanly at top of page; scrolls away naturally so only one sticky navbar stays active) */}
+      <div className="w-full border-b border-zinc-200/80 bg-brand-white text-brand-ink">
+        <div className="flex w-full items-stretch justify-between">
+          {/* Left White Strip: Email, Address & Phone Numbers */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1 py-2 pr-4 pl-4 text-xs sm:pl-6 lg:gap-x-7 lg:pl-10">
+            <a
+              href="mailto:info@globalstudynetwork.edu.np"
+              className="inline-flex items-center gap-2 font-normal text-brand-ink transition-colors hover:text-brand-accent-text"
+            >
+              <Mail className="h-3.5 w-3.5 shrink-0 fill-brand-ink text-brand-white" />
+              <span>info@globalstudynetwork.edu.np</span>
+            </a>
 
-                <span className="hidden items-center gap-1.5 font-normal text-brand-ink md:inline-flex">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 fill-brand-ink text-brand-white" />
-                  <span>Putalisadak, Kathmandu 44600, Nepal</span>
-                </span>
+            <span className="hidden items-center gap-1.5 font-normal text-brand-ink md:inline-flex">
+              <MapPin className="h-3.5 w-3.5 shrink-0 fill-brand-ink text-brand-white" />
+              <span>Putalisadak, Kathmandu 44600, Nepal</span>
+            </span>
 
-                <span className="hidden items-center gap-1.5 font-normal text-brand-ink sm:inline-flex">
-                  <Phone className="h-3.5 w-3.5 shrink-0 fill-brand-ink text-brand-ink" />
-                  <a
-                    href="tel:+9779744462547"
-                    tabIndex={showTopBar ? 0 : -1}
-                    className="transition-colors hover:text-brand-accent-text"
-                  >
-                    9744462547
-                  </a>
-                  <span aria-hidden="true" className="text-brand-ink/45">
-                    ,
-                  </span>
-                  <a
-                    href="tel:+97715315636"
-                    tabIndex={showTopBar ? 0 : -1}
-                    className="transition-colors hover:text-brand-accent-text"
-                  >
-                    +977 15315636
-                  </a>
-                </span>
-              </div>
-
-              {/* Right Slanted #C7D936 Ribbon: About, FAQs, Contact | Circular Social Icons */}
-              <div
-                style={{
-                  clipPath: 'polygon(18px 0%, 100% 0%, 100% 100%, 0% 100%)',
-                }}
-                className="flex shrink-0 items-center gap-4 bg-brand-panel py-2 pr-4 pl-9 text-xs text-brand-ink sm:gap-5 sm:pr-6 sm:pl-11 lg:pr-10 lg:pl-14"
+            <span className="hidden items-center gap-1.5 font-normal text-brand-ink sm:inline-flex">
+              <Phone className="h-3.5 w-3.5 shrink-0 fill-brand-ink text-brand-ink" />
+              <a
+                href="tel:+9779744462547"
+                className="transition-colors hover:text-brand-accent-text"
               >
-                <div className="hidden items-center gap-5 sm:flex">
-                  <Link
-                    to="/study-in-japan"
-                    tabIndex={showTopBar ? 0 : -1}
-                    className="font-semibold text-brand-ink transition-opacity hover:opacity-70"
-                  >
-                    About
-                  </Link>
-                  <Link
-                    to="/blog"
-                    tabIndex={showTopBar ? 0 : -1}
-                    className="font-semibold text-brand-ink transition-opacity hover:opacity-70"
-                  >
-                    FAQs
-                  </Link>
-                  <Link
-                    to="/contact"
-                    tabIndex={showTopBar ? 0 : -1}
-                    className="font-semibold text-brand-ink transition-opacity hover:opacity-70"
-                  >
-                    Contact
-                  </Link>
-                </div>
+                9744462547
+              </a>
+              <span aria-hidden="true" className="text-brand-ink/45">
+                ,
+              </span>
+              <a
+                href="tel:+97715315636"
+                className="transition-colors hover:text-brand-accent-text"
+              >
+                +977 15315636
+              </a>
+            </span>
+          </div>
 
-                <span
-                  aria-hidden="true"
-                  className="hidden h-4 w-px bg-brand-ink/25 sm:block"
-                />
+          {/* Right Slanted #C7D936 Ribbon: About, FAQs, Contact | Circular Social Icons */}
+          <div
+            style={{
+              clipPath: 'polygon(18px 0%, 100% 0%, 100% 100%, 0% 100%)',
+            }}
+            className="flex shrink-0 items-center gap-4 bg-brand-panel py-2 pr-4 pl-9 text-xs text-brand-ink sm:gap-5 sm:pr-6 sm:pl-11 lg:pr-10 lg:pl-14"
+          >
+            <div className="hidden items-center gap-5 sm:flex">
+              <Link
+                to="/study-in-japan"
+                className="font-semibold text-brand-ink transition-opacity hover:opacity-70"
+              >
+                About
+              </Link>
+              <Link
+                to="/blog"
+                className="font-semibold text-brand-ink transition-opacity hover:opacity-70"
+              >
+                FAQs
+              </Link>
+              <Link
+                to="/contact"
+                className="font-semibold text-brand-ink transition-opacity hover:opacity-70"
+              >
+                Contact
+              </Link>
+            </div>
 
-                <div className="flex items-center gap-2">
-                  {topBarSocialLinks.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={social.label}
-                      tabIndex={showTopBar ? 0 : -1}
-                      className="flex h-6 w-6 items-center justify-center rounded-full border border-brand-ink/35 text-brand-ink transition-colors hover:border-brand-ink hover:bg-brand-ink hover:text-brand-panel"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                        className="h-3 w-3 fill-current"
-                      >
-                        <path d={social.path} />
-                      </svg>
-                    </a>
-                  ))}
-                </div>
-              </div>
+            <span
+              aria-hidden="true"
+              className="hidden h-4 w-px bg-brand-ink/25 sm:block"
+            />
+
+            <div className="flex items-center gap-2">
+              {topBarSocialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={social.label}
+                  className="flex h-6 w-6 items-center justify-center rounded-full border border-brand-ink/35 text-brand-ink transition-colors hover:border-brand-ink hover:bg-brand-ink hover:text-brand-panel"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    className="h-3 w-3 fill-current"
+                  >
+                    <path d={social.path} />
+                  </svg>
+                </a>
+              ))}
             </div>
           </div>
         </div>
       </div>
 
+      {/* Single Constant-Height Sticky Primary Navbar */}
+      <header className="sticky top-0 z-50 w-full border-b border-zinc-200/75 bg-brand-surface/98 [transform:translateZ(0)]">
       <nav
         aria-label="Primary Navigation"
         className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-2.5 sm:px-6 lg:px-10"
@@ -363,29 +298,18 @@ export default function Navbar() {
             )}
           </div>
 
-          {/* Office Location Mini-Pill (mirrors reference circular bordered badge) */}
-          <Link
-            to="/contact"
-            title="Putalisadak-28, Adwait Marg, Kathmandu"
-            className="hidden items-center gap-1.5 rounded-full border border-zinc-300/90 bg-brand-white py-1 pl-1 pr-3 text-xs font-medium text-brand-ink shadow-2xs transition-colors hover:border-brand-ink xl:inline-flex"
-          >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-ink text-brand-panel">
-              <MapPin className="h-3.5 w-3.5" />
-            </span>
-            <span>Putalisadak</span>
-          </Link>
-
-          {/* Signature Reference-Style Outlined Double-Pill CTA */}
-          <Link
-            to="/appointments"
+          {/* Signature Reference-Style Outlined Double-Pill Direct Call CTA */}
+          <a
+            href="tel:+9779744462547"
+            aria-label="Contact Now — Call +977 9744462547"
             className="group inline-flex items-center gap-2 rounded-full border border-zinc-300/90 bg-brand-white py-1 pl-1 pr-3.5 text-xs font-semibold text-brand-ink shadow-2xs transition-all duration-200 hover:border-brand-ink hover:bg-brand-ink hover:text-brand-white sm:pr-4 sm:text-[13px]"
           >
             <span className="flex h-7 w-9 items-center justify-center rounded-full bg-brand-panel text-brand-ink transition-colors group-hover:bg-brand-panel group-hover:text-brand-ink">
-              <CalendarDays className="h-3.5 w-3.5" />
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <span className="hidden sm:inline">Book Counseling</span>
-            <span className="sm:hidden">Book</span>
-          </Link>
+            <span className="hidden sm:inline">Contact Now</span>
+            <span className="sm:hidden">Call</span>
+          </a>
         </div>
       </nav>
 
@@ -411,17 +335,18 @@ export default function Navbar() {
                 <span>{label}</span>
               </NavLink>
             ))}
-            <Link
-              to="/appointments"
+            <a
+              href="tel:+9779744462547"
               onClick={() => setMobileMenuOpen(false)}
               className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-brand-panel px-4 text-sm font-bold text-brand-ink transition-colors hover:bg-brand-panel-hover"
             >
-              <CalendarDays className="h-4 w-4" />
-              Book Counseling Appointment
-            </Link>
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              Contact Now (+977 9744462547)
+            </a>
           </div>
         </div>
       )}
-    </header>
+      </header>
+    </>
   );
 }

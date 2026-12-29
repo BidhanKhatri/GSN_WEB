@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { DayPicker } from '@daypicker/react';
 import '@daypicker/react/style.css';
 import { addDays, format, isBefore, isSaturday, startOfToday } from 'date-fns';
@@ -38,6 +39,8 @@ function getNextBusinessDay() {
 }
 
 export default function Appointments() {
+  const [searchParams] = useSearchParams();
+  const initialCity = searchParams.get('city')?.trim() || '';
   const today = startOfToday();
   const [selectedDate, setSelectedDate] = useState(() => getNextBusinessDay());
   const [formData, setFormData] = useState({
@@ -47,7 +50,9 @@ export default function Appointments() {
     timeSlot: TIME_SLOTS[1],
     programInterest: PROGRAM_OPTIONS[0],
     intakeTarget: 'July 2027',
-    notes: '',
+    notes: initialCity
+      ? `Interested in 2027 study/career options in ${initialCity}, Japan.`
+      : '',
   });
   const [status, setStatus] = useState({ type: 'idle', message: '', booking: null });
 

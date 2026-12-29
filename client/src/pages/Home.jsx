@@ -1,7 +1,10 @@
 import SeoHead, { ORGANIZATION_JSON_LD } from '../components/SeoHead.jsx';
-import CtaBannerSection from '../components/sections/CtaBannerSection.jsx';
+import AboutUsSection from '../components/sections/AboutUsSection.jsx';
+import DestinationsMarqueeSection from '../components/sections/DestinationsMarqueeSection.jsx';
 import HeroSection from '../components/sections/HeroSection.jsx';
+import PathToJapanSection from '../components/sections/PathToJapanSection.jsx';
 import ProgramsSection from '../components/sections/ProgramsSection.jsx';
+import WhyChooseUsSection from '../components/sections/WhyChooseUsSection.jsx';
 
 export default function Home() {
   return (
@@ -14,8 +17,11 @@ export default function Home() {
       />
 
       <HeroSection />
+      <AboutUsSection />
+      <DestinationsMarqueeSection />
       <ProgramsSection />
-      <CtaBannerSection />
+      <WhyChooseUsSection />
+      <PathToJapanSection />
     </>
   );
 }

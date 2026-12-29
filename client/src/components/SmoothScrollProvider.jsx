@@ -5,18 +5,25 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /**
- * Detect Safari (macOS & iOS) where native hardware-accelerated CoreAnimation momentum
- * scrolling already runs at 60/120Hz and JS wheel interception causes trackpad stutter.
+ * Detect Safari (macOS & iOS).
+ * WebKit's native CoreAnimation compositor already provides 60/120Hz hardware
+ * momentum scrolling; intercepting `wheel` events in JS causes trackpad stutter
+ * in Safari, so Safari uses native vertical scrolling while section-level
+ * exponential lerp (e.g., Our Services) supplies silky horizontal inertia.
  */
 function isSafariBrowser() {
   if (typeof navigator === 'undefined') return false;
-  return /^((?!chrome|android|crios|fxios|edgios).)*safari/i.test(navigator.userAgent);
+  return /^((?!chrome|android|crios|fxios|edgios).)*safari/i.test(
+    navigator.userAgent
+  );
 }
 
 /**
- * Synchronizes Lenis smooth scrolling with GSAP's ticker and ScrollTrigger.
+ * Synchronizes Lenis smooth lerp scrolling directly with GSAP's ticker
+ * and ScrollTrigger on Chromium & Firefox desktop browsers.
  */
 function LenisGsapBridge() {
   const { pathname } = useLocation();
@@ -26,14 +33,15 @@ function LenisGsapBridge() {
   });
 
   useEffect(() => {
-    if (!lenis) return;
+    if (!lenis) return undefined;
 
     const updateLenis = (time) => {
       lenis.raf(time * 1000);
     };
 
     gsap.ticker.add(updateLenis);
-    gsap.ticker.lagSmoothing(500, 33);
+    // Required by Lenis + GSAP: prevents frame-delta clamping hitches
+    gsap.ticker.lagSmoothing(0);
     ScrollTrigger.refresh();
 
     return () => {
@@ -55,10 +63,15 @@ function LenisGsapBridge() {
 
 /**
  * Lightweight native-scroll bridge for Safari & reduced-motion users:
- * preserves instant native 120Hz trackpad momentum scrolling while keeping ScrollTrigger synced.
+ * preserves Safari's native 120Hz CoreAnimation momentum scrolling with zero
+ * JS wheel interception while keeping ScrollTrigger cleanly synced.
  */
 function NativeScrollBridge() {
   const { pathname } = useLocation();
+
+  useEffect(() => {
+    gsap.ticker.lagSmoothing(0);
+  }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -82,10 +95,11 @@ export default function SmoothScrollProvider({ children }) {
 
     const safari = isSafariBrowser();
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = (event) => setUseNativeScroll(safari || event.matches);
+    const handleChange = (event) =>
+      setUseNativeScroll(safari || event.matches);
 
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
+    mediaQuery.addEventListener?.('change', handleChange);
+    return () => mediaQuery.removeEventListener?.('change', handleChange);
   }, []);
 
   if (useNativeScroll) {
@@ -102,9 +116,12 @@ export default function SmoothScrollProvider({ children }) {
       root
       options={{
         autoRaf: false,
-        lerp: 0.1,
+        lerp: 0.075,
         smoothWheel: true,
-        touchMultiplier: 1.5,
+        wheelMultiplier: 0.88,
+        syncTouch: false,
+        touchMultiplier: 1.4,
+        anchors: { offset: -86 },
       }}
     >
       <LenisGsapBridge />
