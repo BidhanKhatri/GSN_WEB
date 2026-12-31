@@ -780,14 +780,14 @@ export default function ProgramsSection({
           ref={pinRef}
           className="sticky top-[78px] flex h-[calc(100svh-82px)] min-h-[480px] max-h-[860px] w-full items-center px-6 py-2.5 lg:py-3"
         >
-          <div className="relative mx-2 flex h-full w-full flex-col justify-between overflow-hidden rounded-[2rem] border border-zinc-200/90 bg-[#F7F7F4] shadow-[0_14px_40px_rgba(20,24,31,0.05)]">
+          <div className="relative mx-2 flex h-full w-full items-center overflow-hidden rounded-[2rem] border border-zinc-200/90 bg-[#F7F7F4] shadow-[0_14px_40px_rgba(20,24,31,0.05)]">
             <DottedWatermarkBackdrop watermarkSrc={watermark?.src} />
 
-            {/* Compact Frosted "Our Services" Banner + Left/Right Controls */}
-            <div className="relative z-30 mx-auto flex w-full max-w-[1680px] shrink-0 items-center justify-between gap-4 px-8 pt-4 pb-1 xl:px-10 xl:pt-5">
+            {/* Compact Frosted "Our Services" Banner + Left/Right Controls (pinned to top so cards sit dead-center vertically) */}
+            <div className="pointer-events-none absolute inset-x-0 top-0 z-30 mx-auto flex w-full max-w-[1680px] items-center justify-between gap-4 px-8 pt-4 xl:px-10 xl:pt-5">
               <h2
                 id="our-services-heading"
-                className="relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-white/95 bg-gradient-to-b from-white/96 via-white/92 to-white/86 py-1 pr-3 pl-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-ink shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_6px_16px_-6px_rgba(20,24,31,0.12)] ring-1 ring-black/[0.05] xl:py-1.5 xl:pr-3.5 xl:pl-2.5 xl:text-[11px]"
+                className="pointer-events-auto relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-white/95 bg-gradient-to-b from-white/96 via-white/92 to-white/86 py-1 pr-3 pl-2 text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-ink shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),0_6px_16px_-6px_rgba(20,24,31,0.12)] ring-1 ring-black/[0.05] xl:py-1.5 xl:pr-3.5 xl:pl-2.5 xl:text-[11px]"
               >
                 <span
                   aria-hidden="true"
@@ -801,17 +801,19 @@ export default function ProgramsSection({
                 <span className="relative z-10">Our Services</span>
               </h2>
 
-              <ServicesNavControls
-                canPrev={navState.canPrev}
-                canNext={navState.canNext}
-                onPrev={() => handleDesktopStep(-1)}
-                onNext={() => handleDesktopStep(1)}
-              />
+              <div className="pointer-events-auto">
+                <ServicesNavControls
+                  canPrev={navState.canPrev}
+                  canNext={navState.canNext}
+                  onPrev={() => handleDesktopStep(-1)}
+                  onNext={() => handleDesktopStep(1)}
+                />
+              </div>
             </div>
 
             <div
               ref={trackViewportRef}
-              className="services-hscroll-viewport relative z-10 flex min-h-0 w-full flex-1 items-center overflow-x-clip overflow-y-visible py-2 motion-reduce:snap-x motion-reduce:overflow-x-auto"
+              className="services-hscroll-viewport relative z-10 flex h-full w-full items-center overflow-x-clip overflow-y-visible motion-reduce:snap-x motion-reduce:overflow-x-auto"
             >
               {/* Pure-alpha edge fades (zero Safari mask-image re-compositing overhead) */}
               <div
@@ -825,7 +827,7 @@ export default function ProgramsSection({
 
               <div
                 ref={trackRef}
-                className="services-hscroll-track flex w-max items-center will-change-transform"
+                className="services-hscroll-track mx-auto flex w-max items-center will-change-transform"
               >
                 {services.map((service, index) => (
                   <article
@@ -880,7 +882,7 @@ export default function ProgramsSection({
           <div
             ref={mobileTrackRef}
             onScroll={syncMobileNavState}
-            className="services-hscroll-mobile relative z-10 flex snap-x snap-mandatory overflow-x-auto py-9 scroll-smooth sm:py-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="services-hscroll-mobile relative z-10 flex snap-x snap-mandatory items-center overflow-x-auto py-10 scroll-smooth sm:py-11 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {services.map((service, index) => (
               <article

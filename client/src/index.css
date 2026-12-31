@@ -342,8 +342,7 @@
 
 .services-hscroll-track {
   gap: 0;
-  padding-left: var(--services-hscroll-edge);
-  padding-right: var(--services-hscroll-end);
+  padding-inline: var(--services-hscroll-edge);
   align-items: center;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -359,15 +358,18 @@
   will-change: transform, opacity;
 }
 
-.services-hscroll-card:last-child {
-  padding-right: 0;
-}
-
 .services-hscroll-mobile {
   gap: var(--services-hscroll-gap);
-  padding-inline: clamp(1rem, 5vw, 2rem);
-  scroll-padding-inline: clamp(1rem, 5vw, 2rem);
+  padding-inline: max(1rem, calc(50% - min(37vw, 141px)));
+  scroll-padding-inline: max(1rem, calc(50% - min(37vw, 141px)));
   -webkit-overflow-scrolling: touch;
+}
+
+@media (min-width: 640px) {
+  .services-hscroll-mobile {
+    padding-inline: max(1.5rem, calc(50% - min(28vw, 151px)));
+    scroll-padding-inline: max(1.5rem, calc(50% - min(28vw, 151px)));
+  }
 }
 
 .services-hscroll-highlight {
